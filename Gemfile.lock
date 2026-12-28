@@ -93,7 +93,7 @@ GEM
     base64 (0.3.0)
     bcrypt (3.1.22)
     bcrypt_pbkdf (1.1.2)
-    bigdecimal (4.1.3)
+    bigdecimal (4.1.4)
     bindex (0.8.1)
     blazer (3.5.2)
       activerecord (>= 7.2)
@@ -236,7 +236,7 @@ GEM
       net-smtp
     marcel (1.2.1)
     matrix (0.4.2)
-    mcp (1.11.0)
+    mcp (1.14.0)
       json_schemer (>= 2.4)
     mini_mime (1.1.5)
     minitest (5.27.0)
@@ -345,7 +345,7 @@ GEM
       rbs (>= 4.0.0)
       tsort
     redcarpet (3.6.1)
-    regexp_parser (2.13.4)
+    regexp_parser (2.14.0)
     reline (0.7.0)
       io-console (~> 0.5)
     rinku (2.0.6)
