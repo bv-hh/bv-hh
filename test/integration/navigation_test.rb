@@ -6,7 +6,10 @@ class NavigationTest < ActionDispatch::IntegrationTest
   setup do
     @nord = districts(:hamburg_nord)
     @other = District.create!(name: 'Altona', order: 2, allris_base_url: 'https://sitzungsdienst-altona.hamburg.de')
+    forget_districts
   end
+
+  teardown { forget_districts }
 
   test 'without a district nothing is disabled and the district row is missing' do
     get about_path
@@ -57,6 +60,10 @@ class NavigationTest < ActionDispatch::IntegrationTest
 
     assert_menu search_path(district: @other, q: 'Radweg', topic: 'kultur'), @other.name
 
+    get search_path(district: @nord, q: 'Radweg', tab: 'protokolle')
+
+    assert_menu search_path(district: @other, q: 'Radweg', tab: 'protokolle'), @other.name
+
     get calendar_path(year: 2020, month: 3)
 
     assert_menu calendar_path(district: @nord, year: 2020, month: 3), @nord.name
@@ -71,6 +78,11 @@ class NavigationTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def forget_districts
+    District.instance_variable_set(:@districts, nil)
+    District.reset_shapes!
+  end
 
   def assert_menu(path, label)
     links = css_select('.dropdown-menu a.dropdown-item').select { |link| link.text.strip == label }

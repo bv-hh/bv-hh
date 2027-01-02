@@ -70,11 +70,9 @@ export default class extends Controller {
   filter(event) {
     if (!["zeitraum", "thema"].includes(event.target.name)) return
 
-    const url = new URL(window.location.href)
-    for (const [key, value] of Object.entries(this.filters())) {
-      value ? url.searchParams.set(key, value) : url.searchParams.delete(key)
-    }
-    history.replaceState(history.state, "", url)
+    history.replaceState(history.state, "", this.setFilters(window.location.href))
+    // The Bezirk menu of the navigation keeps the filters, too.
+    for (const link of document.querySelectorAll("a[data-switch-district]")) link.href = this.setFilters(link.href)
 
     this.loadMarkers()
     this.loadList()
@@ -83,6 +81,15 @@ export default class extends Controller {
   filters() {
     const form = new FormData(this.formTarget)
     return { zeitraum: form.get("zeitraum") || "", thema: form.get("thema") || "" }
+  }
+
+  // The address with the current filters in place of its own.
+  setFilters(href) {
+    const url = new URL(href)
+    for (const [key, value] of Object.entries(this.filters())) {
+      value ? url.searchParams.set(key, value) : url.searchParams.delete(key)
+    }
+    return url
   }
 
   withFilters(base, extra = {}) {

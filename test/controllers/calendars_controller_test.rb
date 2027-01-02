@@ -20,6 +20,23 @@ class CalendarsControllerTest < ActionDispatch::IntegrationTest
     assert_includes @response.body, meeting.title
   end
 
+  test 'GET show outside the years with meetings leads to the closest month that has some' do
+    latest = Meeting.maximum(:date)
+
+    get calendar_path(district: districts(:hamburg_nord), year: latest.year + 1, month: 1)
+
+    assert_select '.calendar-pager button', text: I18n.l(latest, format: '%B')
+    assert_select '.calendar-pager button', text: latest.year.to_s
+  end
+
+  test 'GET show of a district without meetings' do
+    Meeting.update_all(district_id: District.create!(name: 'Altona', order: 2, allris_base_url: 'https://example.test').id)
+
+    get calendar_path(district: districts(:hamburg_nord))
+
+    assert_response :success
+  end
+
   test 'the list for phones leads past the meetings of the month that are over' do
     meeting = meetings(:rega_ewi_oct)
     later = meeting.dup

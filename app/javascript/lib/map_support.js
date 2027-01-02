@@ -1,12 +1,13 @@
 import "leaflet"
 import "leaflet.markercluster"
 
+import { escape } from "lib/html"
+
 // What the maps share: the map page (map_controller), a Stadtteil page
 // (quarter_map_controller) and the choropleths (choropleth_controller).
 
 // Leaflet sets tooltip and popup content as HTML.
-export const escape = (text) =>
-  String(text).replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char])
+export { escape }
 
 export function tileLayer(options = {}) {
   return L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {

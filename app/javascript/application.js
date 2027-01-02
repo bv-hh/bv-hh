@@ -6,6 +6,7 @@ import "chartkick"
 import "Chart.bundle"
 
 import "controllers"
+import { escape, escapeText } from "lib/html"
 
 document.addEventListener("turbo:load", function() {
   let tooltipelements = document.querySelectorAll("[data-bs-toggle='tooltip']");
@@ -17,12 +18,34 @@ document.addEventListener("turbo:load", function() {
 
 document.addEventListener("turbo:before-cache", function () {
   $('[data-bs-toggle="tooltip"]').tooltip('hide');
+
+  // Otherwise the menu is open again on the way back to the page.
+  document.querySelectorAll(".site-header .navbar-collapse").forEach((el) => el.classList.remove("show"));
+  document.querySelectorAll(".site-header [data-bs-toggle='collapse']").forEach((el) => {
+    el.classList.add("collapsed");
+    el.setAttribute("aria-expanded", "false");
+  });
 });
 
 // The search button of the navigation, on a page with a search field of its own.
 document.addEventListener("click", function (event) {
   if (event.target.closest("[data-focus-search]")) document.getElementById("hero-search").focus();
 });
+
+// The typeahead inserts what its templates return as HTML, and the query may
+// come from a link (?q=).
+function searchAllTemplate(searchSource, query, what) {
+  const uri = searchSource.replace("QUERY", encodeURIComponent(query));
+
+  return `<div class="nothing-found">Nach <a href="${escape(uri)}">"${escape(query)}" in allen ${what} suchen</a> (Enter)</div>`;
+}
+
+function suggestionTemplate(suggestion, meta) {
+  const excerpt = suggestion.excerpt == null ? "" : `<span class="excerpt">${escapeText(suggestion.excerpt)}</span> <br/>`;
+
+  return `<div class="suggestion"><span class="title">${escapeText(suggestion.title)}</span> <br/>${excerpt}` +
+    `<span class="meta"><span class="district">${escapeText(suggestion.district)}</span> ${meta}</span></div>`;
+}
 
 function initSearch() {
   var documentsSuggestSource = $('input.search-input').data('suggest-documents');
@@ -53,23 +76,9 @@ function initSearch() {
     source: documents,
     limit: 10,
     templates: {
-      notFound: function(query) {
-        var searchUri = searchSource.replace('QUERY', encodeURIComponent(query.query));
-        var template = '<div class="nothing-found">Nach <a href="' + searchUri + '">'; template += '"' + query.query + '" in allen Drucksachen suchen';
-        template += '</a> (Enter)</div>';
-        return template;
-      },
-      suggestion: function(suggestion) {
-        var template = '<div class="suggestion"><span class="title">' + suggestion.title + '</span> <br/>';
-        if (suggestion.excerpt != null) {
-          template += '<span class="excerpt">' + suggestion.excerpt + '</span> <br/>';
-        }
-
-        template += '<span class="meta"><span class="district">' + suggestion.district + '</span> <span class="kind"> / ' + suggestion.kind + '</span>';
-        template += ' <span class="number">' + suggestion.number + '</span></span></div>'
-
-        return template;
-      }
+      notFound: ({ query }) => searchAllTemplate(searchSource, query, "Drucksachen"),
+      suggestion: (suggestion) => suggestionTemplate(suggestion,
+        `<span class="kind"> / ${escapeText(suggestion.kind)}</span> <span class="number">${escapeText(suggestion.number)}</span>`),
     },
   }, {
     name: 'minutes',
@@ -77,24 +86,9 @@ function initSearch() {
     source: minutes,
     limit: 10,
     templates: {
-      notFound: function(query) {
-        var searchUri = searchSource.replace('QUERY', encodeURIComponent(query.query));
-        var template = '<div class="nothing-found">Nach <a href="' + searchUri + '">';
-        template += '"' + query.query + '" in allen Protokollen suchen';
-        template += '</a> (Enter)</div>';
-        return template;
-      },
-      suggestion: function(suggestion) {
-        var template = '<div class="suggestion"><span class="title">' + suggestion.title + '</span> <br/>';
-        if (suggestion.excerpt != null) {
-          template += '<span class="excerpt">' + suggestion.excerpt + '</span> <br/>';
-        }
-
-        template += '<span class="meta"><span class="district">' + suggestion.district + '</span> <span class="meeting"> / ' + suggestion.meeting + '</span>';
-        template += ' <span class="date">' + suggestion.date + '</span></span></div>'
-
-        return template;
-      }
+      notFound: ({ query }) => searchAllTemplate(searchSource, query, "Protokollen"),
+      suggestion: (suggestion) => suggestionTemplate(suggestion,
+        `<span class="meeting"> / ${escapeText(suggestion.meeting)}</span> <span class="date">${escapeText(suggestion.date)}</span>`),
     },
   });
 

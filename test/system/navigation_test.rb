@@ -99,6 +99,63 @@ class NavigationSystemTest < ApplicationSystemTestCase
     assert_link '"xyzzy" in allen Protokollen suchen'
   end
 
+  test 'a search term from a link is shown as text, not run as HTML' do
+    visit search_path(q: '<img src=x onerror="window.injected = true">')
+
+    find_by_id('hero-search').click
+
+    assert_link 'in allen Drucksachen suchen'
+    assert_link 'in allen Protokollen suchen'
+    assert_no_selector '.tt-menu img', visible: :all
+    assert_nil evaluate_script('window.injected')
+  end
+
+  test 'suggestions show markup in a title as text' do
+    documents(:document_7).update!(title: 'Heilwigstraße &amp; <img src=x onerror="window.injected = true"> Umgebung')
+    visit about_path
+
+    fill_in 'Suche', with: 'Heilwigstraße'
+
+    assert_selector '.tt-suggestion .title', text: 'Heilwigstraße & Umgebung'
+    assert_nil evaluate_script('window.injected')
+  end
+
+  test 'the Bezirk menu keeps the filters set on the map' do
+    visit map_path(district: @nord)
+
+    select Topic.find('kultur').label, from: 'Thema'
+    click_on 'Bezirk: Hamburg-Nord'
+    click_on 'Altona'
+
+    assert_current_path "#{map_path(district: @altona)}?zeitraum=aktuell&thema=kultur"
+    assert_select 'Thema', selected: Topic.find('kultur').label
+  end
+
+  test 'on a phone the main menu is closed again on the way back' do
+    use_phone
+    visit committees_path(district: @nord)
+    click_on 'Menü'
+    within('#navbar-menu') { click_on 'Termine' }
+    assert_selector 'h1', text: 'Termine'
+
+    page.go_back
+
+    assert_selector 'h1', text: 'Gremien'
+    assert_no_selector '#navbar-menu'
+    click_on 'Menü'
+    assert_selector '#navbar-menu'
+  end
+
+  test 'the Bezirk menu scrolls where it is longer than the screen' do
+    7.times { |i| District.create!(name: "Bezirk #{i}", order: 9, allris_base_url: 'https://example.test') }
+    use_phone width: 844, height: 360
+    visit committees_path(district: @nord)
+
+    click_on 'Bezirk: Hamburg-Nord'
+
+    assert_operator find('.dropdown-menu.show').evaluate_script('this.getBoundingClientRect().bottom'), :<=, 360
+  end
+
   test 'the suggestions of the narrow search field stay on the screen' do
     visit committees_path(district: @nord)
 

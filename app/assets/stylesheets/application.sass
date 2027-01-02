@@ -37,6 +37,10 @@ $accordion-icon-active-color: $accordion-button-active-color
 
   .dropdown-menu
     --bs-dropdown-link-active-bg: #{$blue}
+    // The header is sticky, so scrolling the page never shows the end of a
+    // menu longer than the screen (a phone held sideways).
+    max-height: calc(100dvh - 4rem)
+    overflow-y: auto
 
   // The search icon as dim as the bars of the menu button next to it.
   .navbar-toggler

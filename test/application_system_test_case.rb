@@ -24,22 +24,23 @@ end
 # or sends requests to somebody else's server. An error in the browser console
 # fails the test it happened in.
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
-  PHONE = { width: 390, height: 844 }.freeze
-
   driven_by :selenium, using: (ENV['HEADED'] ? :chrome : :headless_chrome), screen_size: [1400, 1400] do |options|
     options.add_argument('--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost')
     options.add_option('goog:loggingPrefs', { browser: 'ALL' })
   end
 
   teardown do
+    errors = console_errors
+    # Rails has taken its screenshot already, if the test failed by itself.
+    take_screenshot if errors.any? && !failed?
     use_desktop
-    assert_empty console_errors, 'Errors in the browser console'
+    assert_empty errors, 'Errors in the browser console'
   end
 
   # Gives the page the size of a phone. Chrome does not make its window that
   # narrow, so this emulates the screen instead.
-  def use_phone
-    page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', **PHONE, deviceScaleFactor: 1, mobile: true)
+  def use_phone(width: 390, height: 844)
+    page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width:, height:, deviceScaleFactor: 1, mobile: true)
   end
 
   def use_desktop

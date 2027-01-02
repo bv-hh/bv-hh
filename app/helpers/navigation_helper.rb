@@ -23,7 +23,7 @@ module NavigationHelper
 
   # What the switch keeps of the query string: the search, the filters of the
   # map and the month of the calendar, but not the page number.
-  SWITCH_PARAMS = %w[q kind topic attachments order zeitraum thema year month].freeze
+  SWITCH_PARAMS = %w[q kind topic attachments order tab zeitraum thema year month].freeze
 
   def main_nav_links
     items = [
@@ -58,6 +58,8 @@ module NavigationHelper
     end
 
     kept = request.query_parameters.slice(*SWITCH_PARAMS).symbolize_keys
+    # Only the minutes tab is a choice to keep, as with the Bezirk links of the search.
+    kept.delete(:tab) unless kept[:tab] == 'protokolle'
     kept[:topic] = params[:topic] if controller_name == 'topics' && params[:topic]
     url_for(**kept, district: district&.to_param, only_path: true)
   end
@@ -65,7 +67,8 @@ module NavigationHelper
   def district_menu_item(label, district, selected:)
     tag.li do
       link_to label, switch_district_path(district), class: ['dropdown-item', ('active' if selected)],
-                                                     'aria-current': ('true' if selected)
+                                                     'aria-current': ('true' if selected),
+                                                     data: { switch_district: '' }
     end
   end
 
