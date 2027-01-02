@@ -82,7 +82,7 @@ The UI is German, the code English.
 ```bash
 bin/rails test                                   # unit, controller, model tests
 bin/rails test test/models/document_test.rb:42   # one file or test
-bin/rails test:system                            # system tests (Chrome)
+bin/rails test:system                            # system tests (Chrome); none written yet
 bundle exec rubocop                              # lint
 ```
 
@@ -124,7 +124,7 @@ would otherwise get wrong:
 
 Rails 8.1, PostgreSQL with `pgvector`, Slim views, Bootstrap 5.3 with Sass,
 Stimulus and importmap, GoodJob for background jobs, Capistrano for deploys.
-Maps use Leaflet with OpenStreetMap tiles; no Google service is used any more.
+Maps use Leaflet with OpenStreetMap tiles. The app uses no Google services.
 
 ### Jobs
 
