@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'test_helper'
+require_relative 'support/capybara_chrome_reset'
 
 # A failed test leaves a screenshot and the HTML of the page in tmp/screenshots
 # and prints both paths.
