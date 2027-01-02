@@ -93,6 +93,19 @@ class QuartersControllerTest < ActionDispatch::IntegrationTest
     assert_select '.upcoming-meeting', text: /Zuhören kann|noch nicht veröffentlicht/, count: 0
   end
 
+  test 'GET show names the Beirat of the Quarter' do
+    get quarter_path(district: districts(:hamburg_nord), quarter: 'barmbek-nord')
+
+    assert_select 'h2', text: 'Mitreden in Barmbek-Nord'
+    assert_select 'section[aria-labelledby=councils-heading] strong', 1
+    assert_select 'section[aria-labelledby=councils-heading] strong', text: 'Stadtteilrat Barmbek-Nord'
+
+    get quarter_path(district: districts(:hamburg_nord), quarter: 'gross-borstel')
+
+    assert_response :success
+    assert_select '#councils-heading', count: 0
+  end
+
   test 'GET show links the places each Drucksache mentions in the Quarter' do
     get quarter_path(district: districts(:hamburg_nord), quarter: 'gross-borstel')
 

@@ -10,6 +10,8 @@
 #   quarter_councils  the same for Stadtteile and Quartiere. One without a url
 #                     has no website known; the page links to document, the
 #                     number of a Drucksache naming it
+#                     quarters names the official Stadtteile it covers, whose
+#                     pages show it; the overview of a Bezirk has none
 #   funding           money for projects: text, label, url and, if there are
 #                     deadlines or conditions, note
 #
@@ -50,6 +52,109 @@ hamburg-mitte:
     - name: 'Alle Stadtteil- und Quartiersbeiräte im Bezirk'
       label: 'Zur Übersicht'
       url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Beirat Billstedt-Horn'
+      quarters: [Billstedt, Horn]
+      label: 'Zur Webseite'
+      url: 'https://billstedt-horn.hamburg.de/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Beirat Billstedt-Zentrum'
+      quarters: [Billstedt]
+      label: 'Zur Webseite'
+      url: 'https://www.billstedt-zentrum.de/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Beirat Haferblöcken/Dringsheide'
+      quarters: [Billstedt]
+      label: 'Zur Webseite'
+      url: 'https://billstedt-horn.hamburg.de/haferbloecken-aktuell'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Sanierungsbeirat Mümmelmannsberg'
+      quarters: [Billstedt]
+      # Refuses automated requests, so open it in a browser to check it.
+      label: 'Zur Webseite'
+      url: 'https://www.why-not-integration.org/projekte/sanierungsbeirat-muemmel/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'HafenCity Forum'
+      quarters: [HafenCity]
+      label: 'Zur Webseite'
+      url: 'https://deinquartier.info/hafencity-forum/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Quartiersbeirat Osterbrook'
+      quarters: [Hamm]
+      label: 'Zur Webseite'
+      url: 'https://tollerort-hamburg.de/osterbrook/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Quartiersbeirat Münzviertel'
+      quarters: [Hammerbrook]
+      label: 'Zur Webseite'
+      url: 'https://tollerort-hamburg.de/projekt/quartiersbeirat-muenzviertel/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Quartiersbeirat Horner Geest'
+      quarters: [Horn]
+      label: 'Zur Webseite'
+      url: 'https://deinquartier.info/quartiersbeirat-horner-geest/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Stadtteilkonferenz Neustadt'
+      quarters: [Neustadt]
+      label: 'Zur Webseite'
+      url: 'https://grossneumarkt-fleetinsel.de/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Stadtteilrat Rothenburgsort'
+      quarters: [Rothenburgsort]
+      label: 'Zur Webseite'
+      url: 'https://www.stadtteilrat-rothenburgsort.de/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat St. Georg'
+      quarters: [St. Georg]
+      label: 'Zur Webseite'
+      url: 'https://deinquartier.info/stadtteilbeirat-st-georg/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Quartiersbeirat Karolinenviertel'
+      quarters: [St. Pauli]
+      label: 'Zur Webseite'
+      url: 'https://deinquartier.info/quartiersbeirat-karolinenviertel/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Quartiersbeirat St. Pauli Mitte (Wohlwillstraße)'
+      quarters: [St. Pauli]
+      label: 'Zur Webseite'
+      url: 'https://quartier-rat-pauli.de/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Veddel/Kleiner Grasbrook'
+      quarters: [Veddel, Kleiner Grasbrook]
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/planen-bauen-wohnen/beiraete-hamburg-mitte-protokolle-veddel-68558'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Wilhelmsburg'
+      quarters: [Wilhelmsburg]
+      label: 'Zur Webseite'
+      url: 'https://www.stadtteilbeirat-wilhelmsburg.de/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Quartiersbeirat Reiherstiegviertel'
+      quarters: [Wilhelmsburg]
+      label: 'Zur Webseite'
+      url: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/quartiersbeirat-reiherstieg/'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      checked: 2027-01-02
+    - name: 'Quartiersbeirat Wilhelmsburg-Ost'
+      quarters: [Wilhelmsburg]
+      label: 'Zur Webseite'
+      url: 'https://wilhelmsburg-ost.de/'
       source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
       checked: 2027-01-02
   funding:
@@ -97,24 +202,28 @@ altona:
       checked: 2027-01-02
   quarter_councils:
     - name: 'Stadtteilrat Altona-Altstadt'
+      quarters: [Altona-Altstadt]
       label: 'Zur Webseite'
       url: 'https://stadtteilrat.de/'
       contact: 'info@stadtteilrat.de'
       source: 'https://stadtteilrat.de/'
       checked: 2027-01-02
     - name: 'Borner Runde (Osdorfer Born)'
+      quarters: [Osdorf, Lurup]
       label: 'Zur Webseite'
       url: 'https://osdorfer-born.de/einrichtung/beteiligungsgremium-borner-runde/'
       contact: 'info@borner-runde.de'
       source: 'https://osdorfer-born.de/einrichtung/beteiligungsgremium-borner-runde/'
       checked: 2027-01-02
     - name: 'Luruper Forum'
+      quarters: [Lurup]
       label: 'Zur Webseite'
       url: 'https://www.unser-lurup.de/'
       contact: 'info@unser-lurup.de'
       source: 'https://www.unser-lurup.de/'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Sternschanze'
+      quarters: [Sternschanze]
       label: 'Zur Webseite'
       url: 'https://www.standpunktschanze.de/'
       contact: 'info@standpunktschanze.de'
@@ -156,20 +265,24 @@ eimsbuettel:
       checked: 2027-01-02
   quarter_councils:
     - name: 'Quartiersbeirat Eidelstedt-Nord'
+      quarters: [Eidelstedt]
       label: 'Zur Webseite'
       url: 'https://www.eidelstedt.info/engagement_politik/beirat-eidelstedt-nord/'
       source: 'https://www.eidelstedt.info/engagement_politik/beirat-eidelstedt-nord/'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Lenzsiedlung'
+      quarters: [Lokstedt]
       label: 'Zur Webseite'
       url: 'https://www.lenzsiedlung.de/quartier/'
       source: 'https://www.lenzsiedlung.de/quartier/'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Niendorf Nord'
+      quarters: [Niendorf]
       document: '22-1100'
       source: 'Drucksache 22-1100'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Schnelsen'
+      quarters: [Schnelsen]
       document: '22-1111'
       source: 'Drucksache 22-1111'
       checked: 2027-01-02
@@ -208,21 +321,25 @@ hamburg-nord:
       checked: 2027-01-02
   quarter_councils:
     - name: 'Stadtteilrat Barmbek-Nord'
+      quarters: [Barmbek-Nord]
       label: 'Zur Webseite'
       url: 'https://www.barmbek-nord.info/mitmachen/stadteilrat/'
       source: 'https://www.barmbek-nord.info/mitmachen/stadteilrat/'
       checked: 2027-01-02
     - name: 'Stadtteilrat Barmbek-Süd'
+      quarters: [Barmbek-Süd]
       label: 'Zur Webseite'
       url: 'https://www.barmbek-sued.de/'
       source: 'https://www.barmbek-sued.de/'
       checked: 2027-01-02
     - name: 'Stadtteilrat Dulsberg'
+      quarters: [Dulsberg]
       label: 'Zur Webseite'
       url: 'https://www.dulsberg.de/stadtteilrat'
       source: 'https://www.dulsberg.de/stadtteilrat'
       checked: 2027-01-02
     - name: 'Stadtteilrat Quartier Essener Straße (Langenhorn)'
+      quarters: [Langenhorn]
       label: 'Zur Webseite'
       url: 'http://www.leila-ev.de/'
       source: 'http://www.leila-ev.de/'
@@ -267,34 +384,41 @@ wandsbek:
       checked: 2027-01-02
   quarter_councils:
     - name: 'Stadtteilkonferenz Bramfeld'
+      quarters: [Bramfeld]
       label: 'Zur Webseite'
       url: 'https://www.stadtteilkonferenz-bramfeld.org/'
       contact: 'stadtteilkonferenz@brakula.de'
       source: 'https://www.stadtteilkonferenz-bramfeld.org/'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Hohenhorst'
+      quarters: [Rahlstedt, Jenfeld]
       label: 'Zur Webseite'
       url: 'http://hamburg-hohenhorst.de/'
       source: 'http://hamburg-hohenhorst.de/'
       checked: 2027-01-02
     - name: 'Stadtteilkonferenz Jenfeld'
+      quarters: [Jenfeld]
       label: 'Zur Webseite'
       url: 'http://www.quadriga-hamburg.de/'
       source: 'http://www.quadriga-hamburg.de/'
       checked: 2027-01-02
     - name: 'Stadtteilkonferenz Meiendorf'
+      quarters: [Rahlstedt]
       document: '22-2480.1'
       source: 'Drucksache 22-2480.1'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Rahlstedt-Ost'
+      quarters: [Rahlstedt]
       document: '22-1911.1'
       source: 'Drucksache 22-1911.1'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Steilshoop'
+      quarters: [Steilshoop]
       document: '22-4383'
       source: 'Drucksache 22-4383'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Tegelsbarg/Müssenredder'
+      quarters: [Poppenbüttel, Hummelsbüttel]
       document: '22-2618.1'
       source: 'Drucksache 22-2618.1'
       checked: 2027-01-02
@@ -333,19 +457,23 @@ bergedorf:
       checked: 2027-01-02
   quarter_councils:
     - name: 'Quartiersrat Neuallermöhe'
+      quarters: [Neuallermöhe]
       label: 'Zur Webseite'
       url: 'https://neuallermoehe.de/'
       source: 'https://neuallermoehe.de/'
       checked: 2027-01-02
     - name: 'Stadtteilkonferenz Bergedorf-West'
+      quarters: [Bergedorf]
       document: '22-0857.01'
       source: 'Drucksache 22-0857.01'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Lohbrügge'
+      quarters: [Lohbrügge]
       document: '22-0268.01'
       source: 'Drucksache 22-0268.01'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Mittlerer Landweg'
+      quarters: [Billwerder]
       document: '22-0541'
       source: 'Drucksache 22-0541'
       checked: 2027-01-02
@@ -385,19 +513,23 @@ harburg:
       checked: 2027-01-02
   quarter_councils:
     - name: 'Stadtteilbeirat Neuwiedenthal'
+      quarters: [Hausbruch, Neugraben-Fischbek]
       label: 'Zur Webseite'
       url: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilbeirat-neuwiedenthal/'
       source: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilbeirat-neuwiedenthal/'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Heimfeld'
+      quarters: [Heimfeld]
       document: '22-0547.02'
       source: 'Drucksache 22-0547.02'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Neugraben-Fischbek'
+      quarters: [Neugraben-Fischbek]
       document: '22-1667'
       source: 'Drucksache 22-1667'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Wilstorf'
+      quarters: [Wilstorf]
       document: '22-0951.01'
       source: 'Drucksache 22-0951.01'
       checked: 2027-01-02

@@ -1,6 +1,8 @@
-/ The Beiräte of a Bezirk or of its Stadtteile, if there are any.
+/ The Beiräte of a Bezirk or of its Stadtteile, if there are any. heading may
+/ be nil where the section around the list already has one.
 - if councils.any?
-  h4.h6= heading
+  - if heading
+    h4.h6= heading
   ul.list-unstyled.border-start.border-3.ps-3
     - councils.each do |council|
       li.mb-2

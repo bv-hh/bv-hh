@@ -28,4 +28,24 @@ class ParticipationContactsTest < ActiveSupport::TestCase
       end
     end
   end
+
+  test 'a council of a Stadtteil names the official Stadtteile it covers' do
+    official = Population::RESIDENTS.keys.flat_map { |name| name.split(' und ') }
+
+    District::ORDER.each do |name|
+      ParticipationContacts.for(District.new(name:)).quarter_councils.each do |council|
+        next if council.label == 'Zur Übersicht'
+
+        assert_predicate council.quarters, :present?, council.name
+        assert_empty council.quarters - official, council.name
+      end
+    end
+  end
+
+  test 'a Stadtteil has the councils that cover it' do
+    contacts = ParticipationContacts.for(District.new(name: 'Wandsbek'))
+
+    assert_equal ['Stadtteilbeirat Hohenhorst', 'Stadtteilkonferenz Jenfeld'], contacts.councils_in(Quarter.new(name: 'Jenfeld')).map(&:name)
+    assert_empty contacts.councils_in(Quarter.new(name: 'Sasel'))
+  end
 end

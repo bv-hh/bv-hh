@@ -1,0 +1,8 @@
+/ The Beiräte of this Stadtteil: the easiest way to take part near home.
+section.mb-5 aria-labelledby='councils-heading'
+  h2#councils-heading.h5= "Mitreden in #{quarter.name}"
+  p
+    ' In Stadtteil- und Quartiersbeiräten geht es um das, was direkt vor der Haustür passiert. Die meisten Treffen sind offen für alle, die dort wohnen oder arbeiten.
+  = render 'pages/councils', heading: nil, councils: councils
+  p.small.mb-0
+    = link_to 'Weitere Wege, sich zu beteiligen', participation_path(district: quarter.district)

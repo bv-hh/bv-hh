@@ -44,6 +44,9 @@ section.quarter-hero.position-relative.mb-5 data-controller='quarter-map' data-q
 
 = render 'meetings/upcoming', upcoming: @upcoming, area_name: @quarter.name
 
+- if @councils.any?
+  = render 'councils', quarter: @quarter, councils: @councils
+
 .row.gx-lg-5.gy-5.mb-5
   - if @topic_counts.present?
     aside.col-lg-3.d-none.d-lg-block aria-labelledby='topics-heading'
