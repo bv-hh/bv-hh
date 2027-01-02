@@ -1,0 +1,14 @@
+/ The Beiräte of a Bezirk or of its Stadtteile, if there are any.
+- if councils.any?
+  h4.h6= heading
+  ul.list-unstyled.border-start.border-3.ps-3
+    - councils.each do |council|
+      li.mb-2
+        strong.d-block= council.name
+        - if council.url
+          = link_to council.label, council.url, 'aria-label': "#{council.label}: #{council.name}"
+        - else
+          / The search sends a Drucksache number on to its document.
+          = link_to "Erwähnt in Drucksache #{council.document}", search_path(q: council.document), 'aria-label': "#{council.name}: erwähnt in Drucksache #{council.document}"
+        - if council.contact
+          .small.text-secondary= council.contact

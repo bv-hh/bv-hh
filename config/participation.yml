@@ -2,9 +2,18 @@
 # /<bezirk>/participation (ParticipationContacts). One block per Bezirk, keyed
 # as in its URL:
 #
-#   petitions  the Eingabe to the Bezirksversammlung: label, url, email, address
-#   councils   the Beiräte: name, label, url and, if known, contact
-#   funding    money for projects: text, label, url
+#   petitions         the Eingabe to the Bezirksversammlung: label, url, email,
+#                     address and how it can be sent (note)
+#   plans             the Bebauungspläne in progress: label, url
+#   councils          the Beiräte for the whole Bezirk: name, label, url and, if
+#                     known, contact
+#   quarter_councils  the same for Stadtteile and Quartiere. One without a url
+#                     has no website known; the page links to document, the
+#                     number of a Drucksache naming it
+#   funding           money for projects: text, label, url and, if there are
+#                     deadlines or conditions, note
+#
+# Contacts are offices and shared addresses, never the name of a person.
 #
 # Every entry also has
 #   source     the page the details come from
@@ -13,18 +22,35 @@
 
 hamburg-mitte:
   petitions:
-    label: 'Online-Eingabe'
+    label: 'So reichen Sie eine Eingabe ein'
     url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/eingaben-online-67142'
     email: 'bezirksversammlung@hamburg-mitte.hamburg.de'
     address: 'Geschäftsstelle der Bezirksversammlung Hamburg-Mitte, Caffamacherreihe 1–3, 20355 Hamburg'
+    note: 'Per E-Mail oder Brief.'
     source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/eingaben-online-67142'
     checked: 2027-01-02
+  plans:
+    label: 'Bebauungspläne im Verfahren'
+    url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/planen-bauen-wohnen/bebauungsplaene-im-bezirk-hamburg-mitte-625674'
+    source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/planen-bauen-wohnen/bebauungsplaene-im-bezirk-hamburg-mitte-625674'
+    checked: 2027-01-02
   councils:
-    - name: 'Stadtteil- und Quartiersbeiräte (Übersicht)'
-      label: 'hamburg.de – Bezirksamt Hamburg-Mitte – Beiräte'
-      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksamt'
-      contact: 'Kontaktinformationen auf den verlinkten Seiten der jeweiligen Beiräte'
-      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksamt'
+    - name: 'Bezirks-Seniorenbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/familie-senioren/seniorenbeirat-67308'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/familie-senioren/seniorenbeirat-67308'
+      checked: 2027-01-02
+    - name: 'Integrationsbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/soziales/integrationsbeirat-67854'
+      contact: 'Anmeldung zu einer Sitzung: integration@hamburg-mitte.hamburg.de'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/soziales/integrationsbeirat-67854'
+      checked: 2027-01-02
+  quarter_councils:
+    - name: 'Alle Stadtteil- und Quartiersbeiräte im Bezirk'
+      label: 'Zur Übersicht'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/bezirksversammlung/stadtteil-und-quartiersbeiraete-1063998'
       checked: 2027-01-02
   funding:
     - text: 'Bezirkliche Sondermittel insbesondere für gemeinnützige Einrichtungen des Bezirks Hamburg-Mitte, um Maßnahmen und Projekte finanzieren zu können:'
@@ -34,76 +60,118 @@ hamburg-mitte:
       checked: 2027-01-02
     - text: 'Quartiersfonds zur Unterstützung von Einrichtungen, Projekten und Strukturen im Bezirk, die wichtig für die Stadtteile sind:'
       label: 'hamburg.de – Quartiersfonds Mitte'
-      url: 'http://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/soziales/quartiersfonds-67878'
-      source: 'http://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/soziales/quartiersfonds-67878'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/soziales/quartiersfonds-67878'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/mitte/themen/soziales/quartiersfonds-67878'
       checked: 2027-01-02
 
 altona:
   petitions:
-    label: 'Online-Eingabe'
+    label: 'So reichen Sie eine Eingabe ein'
     url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/bezirksversammlung/eingaben-55492'
     email: 'bezirksversammlung@altona.hamburg.de'
     address: 'Bezirksversammlung Altona, Platz der Republik 1, 22765 Hamburg'
+    note: 'Per E-Mail oder Brief.'
     source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/bezirksversammlung/eingaben-55492'
     checked: 2027-01-02
+  plans:
+    label: 'Bebauungspläne im Verfahren'
+    url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/themen/planen-bauen-wohnen/stadtplanung/bebauungsplaene-52084'
+    source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/themen/planen-bauen-wohnen/stadtplanung/bebauungsplaene-52084'
+    checked: 2027-01-02
   councils:
+    - name: 'Bezirks-Seniorenbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.lsb-hamburg.de/bezirks-seniorenbeiraete/'
+      source: 'https://www.lsb-hamburg.de/bezirks-seniorenbeiraete/'
+      checked: 2027-01-02
+    - name: 'Inklusionsbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/themen/soziales/inklusionsbeirat-1135846'
+      contact: 'inklusionsbeirat@altona.hamburg.de'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/themen/soziales/inklusionsbeirat-1135846'
+      checked: 2027-01-02
+    - name: 'Kinder- und Jugendbeirat (im Aufbau)'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/aktuelles/pressemitteilungen/altona-richtet-kinder-und-jugendbeirat-ein-1234902'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/aktuelles/pressemitteilungen/altona-richtet-kinder-und-jugendbeirat-ein-1234902'
+      checked: 2027-01-02
+  quarter_councils:
     - name: 'Stadtteilrat Altona-Altstadt'
-      label: 'Stadtteilrat Altona-Altstadt'
-      url: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilrat-altona-altstadt/'
-      contact: 'info@stadtteilrat.de, c/o HausDrei, Hospitalstraße 107, 22767 Hamburg'
-      source: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilrat-altona-altstadt/'
+      label: 'Zur Webseite'
+      url: 'https://stadtteilrat.de/'
+      contact: 'info@stadtteilrat.de'
+      source: 'https://stadtteilrat.de/'
       checked: 2027-01-02
-    - name: 'Stadtteilrat Borner Runde'
-      label: 'Stadtteilrat Borner Runde'
-      url: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/borner-runde/'
-      contact: 'Bürgerhaus Bornheide, Bornheide 76E, 22549 Hamburg, 040 524 732 66, 0162 205 51 80, info@borner-runde.de'
-      source: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/borner-runde/'
+    - name: 'Borner Runde (Osdorfer Born)'
+      label: 'Zur Webseite'
+      url: 'https://osdorfer-born.de/einrichtung/beteiligungsgremium-borner-runde/'
+      contact: 'info@borner-runde.de'
+      source: 'https://osdorfer-born.de/einrichtung/beteiligungsgremium-borner-runde/'
       checked: 2027-01-02
-    - name: 'Stadtteilbeirat Luruper Forum'
-      label: 'Stadtteilbeirat Luruper Forum'
-      url: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilbeirat-luruper-forum'
-      contact: 'Stadtteil-Kultur-Büro im Stadtteilhaus Lurup, Böverstland 38, 22547 Hamburg, 040 280 55 553, info@unser-lurup.de'
-      source: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilbeirat-luruper-forum'
+    - name: 'Luruper Forum'
+      label: 'Zur Webseite'
+      url: 'https://www.unser-lurup.de/'
+      contact: 'info@unser-lurup.de'
+      source: 'https://www.unser-lurup.de/'
       checked: 2027-01-02
     - name: 'Stadtteilbeirat Sternschanze'
-      label: 'Stadtteilbeirat Sternschanze'
-      url: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilbeirat-sternschanze'
-      contact: 'Stadtteilbeirat Sternschanze, c/o Standpunkt.Schanze e.V., Postfach 306247, 20328 Hamburg, 040 60942027, info@standpunktschanze.de'
-      source: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilbeirat-sternschanze'
-      checked: 2027-01-02
-    - name: 'Weitere Stadtteil- und Quartiersbeiräte (Übersicht)'
-      label: 'hamburg.de – Bezirksversammlung Altona'
-      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/bezirksversammlung'
-      contact: 'Kontakte über die Geschäftsstelle der Bezirksversammlung Altona'
-      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/bezirksversammlung'
+      label: 'Zur Webseite'
+      url: 'https://www.standpunktschanze.de/'
+      contact: 'info@standpunktschanze.de'
+      source: 'https://www.standpunktschanze.de/'
       checked: 2027-01-02
   funding:
     - text: 'Übersicht zu allen Fördermöglichkeiten im Bezirk:'
       label: 'hamburg.de – Finanzplanung Altona'
       url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/themen/soziales/finanzplanung-50954'
+      note: 'Anträge werden online gestellt.'
       source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/altona/themen/soziales/finanzplanung-50954'
       checked: 2027-01-02
 
 eimsbuettel:
   petitions:
-    label: 'Online-Eingabe'
+    label: 'So reichen Sie eine Eingabe ein'
     url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bezirksversammlung/online-eingaben-61890'
     email: 'bezirksversammlung@eimsbuettel.hamburg.de'
     address: 'Geschäftsstelle der Bezirksversammlung Eimsbüttel, Grindelberg 62–66, 20144 Hamburg'
+    note: 'Per E-Mail oder Brief.'
     source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bezirksversammlung/online-eingaben-61890'
     checked: 2027-01-02
+  plans:
+    label: 'Bebauungspläne im Verfahren'
+    url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bebauungsplaene-im-verfahren-59718'
+    source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bebauungsplaene-im-verfahren-59718'
+    checked: 2027-01-02
   councils:
-    - name: 'Inklusionsbeirat Eimsbüttel'
-      label: 'hamburg.de – Bezirksversammlung Eimsbüttel'
-      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bezirksversammlung'
-      contact: 'Hans-Jürgen Rehder (Ansprechperson)'
-      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bezirksversammlung'
+    - name: 'Bezirks-Seniorenbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/seniorenbeirat-eimsbuettel-61248'
+      contact: 'bsb-eimsbuettel@lsb-hamburg.de'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/seniorenbeirat-eimsbuettel-61248'
       checked: 2027-01-02
-    - name: 'Bezirks-Seniorenbeirat (BSB) Eimsbüttel'
-      label: 'hamburg.de – Bezirksversammlung Eimsbüttel'
-      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bezirksversammlung'
-      contact: 'Über die Bezirksversammlung Eimsbüttel erreichbar'
-      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bezirksversammlung'
+    - name: 'Inklusionsbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bezirksversammlung/inklusionsbeirat-58356'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bezirksamt-eimsbuettel/bezirksversammlung/inklusionsbeirat-58356'
+      checked: 2027-01-02
+  quarter_councils:
+    - name: 'Quartiersbeirat Eidelstedt-Nord'
+      label: 'Zur Webseite'
+      url: 'https://www.eidelstedt.info/engagement_politik/beirat-eidelstedt-nord/'
+      source: 'https://www.eidelstedt.info/engagement_politik/beirat-eidelstedt-nord/'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Lenzsiedlung'
+      label: 'Zur Webseite'
+      url: 'https://www.lenzsiedlung.de/quartier/'
+      source: 'https://www.lenzsiedlung.de/quartier/'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Niendorf Nord'
+      document: '22-1100'
+      source: 'Drucksache 22-1100'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Schnelsen'
+      document: '22-1111'
+      source: 'Drucksache 22-1111'
       checked: 2027-01-02
   funding:
     - text: 'Vergabe von Sondermitteln der Bezirksversammlung Eimsbüttel zur Förderung von Initiativen im Bezirk:'
@@ -114,98 +182,229 @@ eimsbuettel:
 
 hamburg-nord:
   petitions:
-    label: 'Online-Eingabe'
+    label: 'So reichen Sie eine Eingabe ein'
     url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord/eingaben-bezirksversammlung-und-ausschuesse-71374'
     email: 'bezirksversammlung@hamburg-nord.hamburg.de'
     address: 'Geschäftsstelle der Bezirksversammlung Hamburg-Nord, Kümmellstraße 7, 20249 Hamburg'
+    note: 'Per E-Mail oder Brief. In der Sitzung können Sie Ihr Anliegen auch selbst vortragen.'
     source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord/eingaben-bezirksversammlung-und-ausschuesse-71374'
     checked: 2027-01-02
+  plans:
+    label: 'Bebauungspläne im Verfahren'
+    url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord/bebauungsplaene-73492'
+    source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord/bebauungsplaene-73492'
+    checked: 2027-01-02
   councils:
-    - name: 'Regionalausschüsse (Langenhorn-Fuhlsbüttel-Ohlsdorf-Alsterdorf-Groß Borstel, Barmbek-Uhlenhorst-Dulsberg, Eppendorf-Winterhude)'
-      label: 'hamburg.de – Bezirksamt Hamburg-Nord'
-      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord'
-      contact: 'Über die Bezirksversammlung Hamburg-Nord, Kümmellstraße 7, 20249 Hamburg'
-      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord'
+    - name: 'Bezirks-Seniorenbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.lsb-hamburg.de/bezirks-seniorenbeiraete/'
+      contact: 'bsb-nord@lsb-hamburg.de, 040 428042065'
+      source: 'https://www.lsb-hamburg.de/bezirks-seniorenbeiraete/'
+      checked: 2027-01-02
+    - name: 'Inklusionsbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord/inklusionsbeirat-hamburg-nord-951952'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord/inklusionsbeirat-hamburg-nord-951952'
+      checked: 2027-01-02
+  quarter_councils:
+    - name: 'Stadtteilrat Barmbek-Nord'
+      label: 'Zur Webseite'
+      url: 'https://www.barmbek-nord.info/mitmachen/stadteilrat/'
+      source: 'https://www.barmbek-nord.info/mitmachen/stadteilrat/'
+      checked: 2027-01-02
+    - name: 'Stadtteilrat Barmbek-Süd'
+      label: 'Zur Webseite'
+      url: 'https://www.barmbek-sued.de/'
+      source: 'https://www.barmbek-sued.de/'
+      checked: 2027-01-02
+    - name: 'Stadtteilrat Dulsberg'
+      label: 'Zur Webseite'
+      url: 'https://www.dulsberg.de/stadtteilrat'
+      source: 'https://www.dulsberg.de/stadtteilrat'
+      checked: 2027-01-02
+    - name: 'Stadtteilrat Quartier Essener Straße (Langenhorn)'
+      label: 'Zur Webseite'
+      url: 'http://www.leila-ev.de/'
+      source: 'http://www.leila-ev.de/'
       checked: 2027-01-02
   funding:
     - text: 'Unterstützung von Vorhaben (Projekte/Maßnahmen) der Initiativen und Vereine im Bezirk:'
       label: 'hamburg.de – Sondermittel Hamburg-Nord'
       url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord/hinweise-fuer-die-beantragung-von-sondermitteln-fuer-vorhaben-im-bezirk-71398'
+      note: 'Stellen Sie den Antrag mindestens drei Monate vor Beginn des Vorhabens.'
       source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/hamburg-nord/hinweise-fuer-die-beantragung-von-sondermitteln-fuer-vorhaben-im-bezirk-71398'
       checked: 2027-01-02
 
 wandsbek:
   petitions:
-    label: 'Online-Eingabe'
+    label: 'So reichen Sie eine Eingabe ein'
     url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/bezirksversammlung-wandsbek/eingaben-439122'
     email: 'bezirksversammlung@wandsbek.hamburg.de'
     address: 'Geschäftsstelle der Bezirksversammlung Wandsbek, Schloßstraße 60, 22041 Hamburg'
+    note: 'Über das Online-Formular, per E-Mail oder Brief.'
     source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/bezirksversammlung-wandsbek/eingaben-439122'
     checked: 2027-01-02
+  plans:
+    label: 'Bebauungspläne im Verfahren'
+    url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/planen-bauen-wohnen/stadt-und-landschaftsplanung/bebauungsplaene-76122'
+    source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/planen-bauen-wohnen/stadt-und-landschaftsplanung/bebauungsplaene-76122'
+    checked: 2027-01-02
   councils:
-    - name: 'Stadtteil- und Quartiersbeiräte (Übersicht)'
-      label: 'hamburg.de – Bezirksamt Wandsbek – Beiräte'
-      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek'
-      contact: 'Kontakte in der Broschüre „Zuhause in Wandsbek“ oder über die Bezirksversammlung Wandsbek'
-      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek'
+    - name: 'Bezirks-Seniorenbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/familie-und-senioren/senioren-in-wandsbek/bezirks-seniorenbeirat-77158'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/familie-und-senioren/senioren-in-wandsbek/bezirks-seniorenbeirat-77158'
+      checked: 2027-01-02
+    - name: 'Inklusionsbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/soziales/inklusionsbeirat-77280'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/soziales/inklusionsbeirat-77280'
+      checked: 2027-01-02
+    - name: 'Kinder- und Jugendbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/familie-und-senioren/familien/kinder-und-jugendbeirat-1141490'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/familie-und-senioren/familien/kinder-und-jugendbeirat-1141490'
+      checked: 2027-01-02
+  quarter_councils:
+    - name: 'Stadtteilkonferenz Bramfeld'
+      label: 'Zur Webseite'
+      url: 'https://www.stadtteilkonferenz-bramfeld.org/'
+      contact: 'stadtteilkonferenz@brakula.de'
+      source: 'https://www.stadtteilkonferenz-bramfeld.org/'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Hohenhorst'
+      label: 'Zur Webseite'
+      url: 'http://hamburg-hohenhorst.de/'
+      source: 'http://hamburg-hohenhorst.de/'
+      checked: 2027-01-02
+    - name: 'Stadtteilkonferenz Jenfeld'
+      label: 'Zur Webseite'
+      url: 'http://www.quadriga-hamburg.de/'
+      source: 'http://www.quadriga-hamburg.de/'
+      checked: 2027-01-02
+    - name: 'Stadtteilkonferenz Meiendorf'
+      document: '22-2480.1'
+      source: 'Drucksache 22-2480.1'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Rahlstedt-Ost'
+      document: '22-1911.1'
+      source: 'Drucksache 22-1911.1'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Steilshoop'
+      document: '22-4383'
+      source: 'Drucksache 22-4383'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Tegelsbarg/Müssenredder'
+      document: '22-2618.1'
+      source: 'Drucksache 22-2618.1'
       checked: 2027-01-02
   funding:
     - text: 'Förderung von Projekten für Wandsbeker Bürgerinnen und Bürger. Förderzwecke können die Durchführung von sozialen und gemeinnützigen Vorhaben, Beschaffungen oder Baumaßnahmen im Bezirk sein:'
       label: 'hamburg.de – Finanzabwicklung Wandsbek'
       url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/freizeit-und-kultur/finanzabwicklung-84750'
+      note: 'Anträge sind nur zu festen Terminen möglich, sie stehen auf der Seite des Bezirksamts.'
       source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/freizeit-und-kultur/finanzabwicklung-84750'
       checked: 2027-01-02
 
 bergedorf:
   petitions:
-    label: 'Online-Eingabe'
+    label: 'So reichen Sie eine Eingabe ein'
     url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf/buergerservice/online-eingabe-56256'
     email: 'eingaben@bergedorf.hamburg.de'
     address: 'Geschäftsstelle der Bezirksversammlung Bergedorf, Wentorfer Straße 38, 21029 Hamburg'
+    note: 'Per E-Mail oder Brief.'
     source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf/buergerservice/online-eingabe-56256'
     checked: 2027-01-02
+  plans:
+    label: 'Bebauungspläne im Verfahren'
+    url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf/themen/planen-bauen-wohnen/stadtplanung/bebauungsplaene'
+    source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf/themen/planen-bauen-wohnen/stadtplanung/bebauungsplaene'
+    checked: 2027-01-02
   councils:
-    - name: 'Seniorenbeirat Bergedorf'
-      label: 'hamburg.de – Bergedorf'
-      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf'
-      contact: 'Über die Bezirksversammlung Bergedorf erreichbar'
-      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf'
+    - name: 'Bezirks-Seniorenbeirat'
+      label: 'Zur Webseite'
+      url: 'https://www.lsb-hamburg.de/bezirks-seniorenbeiraete/'
+      source: 'https://www.lsb-hamburg.de/bezirks-seniorenbeiraete/'
+      checked: 2027-01-02
+    - name: 'Inklusionsbeirat (2026 neu ausgeschrieben)'
+      label: 'Zur Webseite'
+      url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf/aktuelles/pressemitteilungen/bergedorf-sucht-neue-mitglieder-fuer-inklusionsbeirat-1196724'
+      source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf/aktuelles/pressemitteilungen/bergedorf-sucht-neue-mitglieder-fuer-inklusionsbeirat-1196724'
+      checked: 2027-01-02
+  quarter_councils:
+    - name: 'Quartiersrat Neuallermöhe'
+      label: 'Zur Webseite'
+      url: 'https://neuallermoehe.de/'
+      source: 'https://neuallermoehe.de/'
+      checked: 2027-01-02
+    - name: 'Stadtteilkonferenz Bergedorf-West'
+      document: '22-0857.01'
+      source: 'Drucksache 22-0857.01'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Lohbrügge'
+      document: '22-0268.01'
+      source: 'Drucksache 22-0268.01'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Mittlerer Landweg'
+      document: '22-0541'
+      source: 'Drucksache 22-0541'
       checked: 2027-01-02
   funding:
     - text: 'Antragsberechtigt sind Vereine, Initiativen und Gruppen, aber auch Einzelpersonen. Finanziert werden vorrangig gemeinnützige Maßnahmen sowie Projekte im und für den Stadtteil Bergedorf:'
       label: 'hamburg.de – Sondermittel Bergedorf'
       url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf/buergerservice/sondermittel-56580'
+      note: 'Anträge für das folgende Jahr müssen bis zum 31. August eingehen.'
       source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/bergedorf/buergerservice/sondermittel-56580'
       checked: 2027-01-02
 
 harburg:
   petitions:
-    label: 'Online-Eingaben Harburg'
+    label: 'So reichen Sie eine Eingabe ein'
     url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/bezirksversammlung/online-eingaben-798524'
     email: 'bezirksversammlung@harburg.hamburg.de'
     address: 'Geschäftsstelle der Bezirksversammlung Harburg, Harburger Rathausplatz 1, 21073 Hamburg'
+    note: 'Per E-Mail oder Brief, mit Anschrift und Unterschrift. Anonyme Eingaben werden nicht behandelt.'
     source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/bezirksversammlung/online-eingaben-798524'
     checked: 2027-01-02
+  plans:
+    label: 'Bebauungspläne im Verfahren'
+    url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/themen/planen-bauen-wohnen/stadt-und-landschaftsplanung/bauleitplanung/bebauungsplaene-65682'
+    source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/themen/planen-bauen-wohnen/stadt-und-landschaftsplanung/bauleitplanung/bebauungsplaene-65682'
+    checked: 2027-01-02
   councils:
-    - name: 'Seniorenbeirat'
-      label: 'hamburg.de – Seniorenbeirat Harburg'
+    - name: 'Bezirks-Seniorenbeirat'
+      label: 'Zur Webseite'
       url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/themen/familie-jugend-senior-innen/senioren/seniorenbeirat-63896'
-      contact: 'Über die Geschäftsstelle der Bezirksversammlung Harburg, Harburger Rathausplatz 1, 21073 Hamburg'
+      contact: 'seniorenbeirat@harburg.hamburg.de, 040 42871-2056'
       source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/themen/familie-jugend-senior-innen/senioren/seniorenbeirat-63896'
       checked: 2027-01-02
-    - name: 'Harburger Integrationsrat (HIR)'
-      label: 'Harburger Integrationsrat'
+    - name: 'Harburger Integrationsrat'
+      label: 'Zur Webseite'
       url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/themen/soziales/integration/harburger-integrationsrat-64780'
       source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/themen/soziales/integration/harburger-integrationsrat-64780'
       checked: 2027-01-02
+  quarter_councils:
     - name: 'Stadtteilbeirat Neuwiedenthal'
-      label: 'Stadtteilbeirat Neuwiedenthal'
+      label: 'Zur Webseite'
       url: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilbeirat-neuwiedenthal/'
       source: 'https://stadtteilbeiraete-hamburg.de/stadtteilbeirat/stadtteilbeirat-neuwiedenthal/'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Heimfeld'
+      document: '22-0547.02'
+      source: 'Drucksache 22-0547.02'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Neugraben-Fischbek'
+      document: '22-1667'
+      source: 'Drucksache 22-1667'
+      checked: 2027-01-02
+    - name: 'Stadtteilbeirat Wilstorf'
+      document: '22-0951.01'
+      source: 'Drucksache 22-0951.01'
       checked: 2027-01-02
   funding:
     - text: 'Fördermittel für Harburger Initiativen, Vereine, Institutionen und gemeinnützige Einrichtungen (Sondermittel, Vertrag für Hamburg und Quartiersfonds):'
       label: 'hamburg.de – Fördermittel Harburg'
       url: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/bezirksversammlung/foerdermittel-64272'
+      note: 'Das Projekt darf bei der Antragstellung noch nicht begonnen haben.'
       source: 'https://www.hamburg.de/politik-und-verwaltung/bezirke/harburg/bezirksversammlung/foerdermittel-64272'
       checked: 2027-01-02

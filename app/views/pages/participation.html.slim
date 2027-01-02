@@ -23,10 +23,12 @@ p
 h3.h5#oeffentliche-sitzungen Öffentliche Sitzungen
 
 p
-  | Die meisten Sitzungen der Bezirksversammlungen und deren Ausschüsse sind öffentlich, d.h. alle Interessierten
-    können die Sitzungen besuchen und zu Beginn Fragen zu kommunalpolitischen Themen stellen. Die Fragen sollten
-    kurz und sachbezogen sein und können dem vorsitzenden Mitglied vor der Fragestunde schriftlich oder während
-    der Fragestunde mündlich gestellt werden. Nach der Antwort kann eine Nachfrage gestellt werden.
+  | Die Sitzungen der Bezirksversammlungen und ihrer Ausschüsse sind in der Regel öffentlich: Sie können ohne
+    Begründung zuhören. Viele Sitzungen haben eine Fragestunde, in der Sie den Mitgliedern Fragen stellen können.
+    Die Fragen sollten kurz und sachbezogen sein; oft können Sie sie auch vorher schriftlich einreichen.
+p
+  | Einzelne Tagesordnungspunkte können nichtöffentlich sein, zum Beispiel zum Schutz persönlicher Daten. Die
+    Unterausschüsse für Bauangelegenheiten tagen immer nichtöffentlich.
 
 - if @district
   = render 'pages/next_meetings', meetings: @next_meetings
@@ -36,8 +38,12 @@ p
 h3.h5#eingaben Eingaben
 
 p
-  | Mit Eingaben können Sie sich mit Anregungen, Bitten oder Beschwerden direkt an die Bezirksversammlungen
-    wenden, den Kontakt und weitere Informationen hierzu finden Sie auf folgender Seite Ihres Bezirks:
+  | Mit einer Eingabe wenden Sie sich mit einer Anregung, Bitte oder Beschwerde direkt an die Bezirksversammlung.
+    Das kann jede und jeder, ein kurzer Text reicht. Die Bezirksversammlung ist zuständig, wenn es um Aufgaben des
+    Bezirksamts geht.
+p
+  | In der Regel bestätigt die Geschäftsstelle den Eingang, ein Ausschuss berät über die Eingabe, und Sie erfahren
+    das Ergebnis. Bei der Beratung können Sie meist dabei sein.
 
 - if @district
   - petitions = @contacts.petitions
@@ -45,46 +51,100 @@ p
     li= link_to petitions.label, petitions.url
     li= mail_to petitions.email
     li= petitions.address
+    li.small.text-secondary= petitions.note
 - else
   = render 'pages/district_links', anchor: 'eingaben'
+
+h3.h5#bebauungsplaene Bei Bebauungsplänen mitreden
+
+p
+  | Ein Bebauungsplan legt verbindlich fest, was auf einem Grundstück gebaut werden darf: Wohnungen oder Gewerbe, wie
+    hoch und wie dicht, wo Straßen verlaufen und was grün bleibt. Er prägt eine Nachbarschaft oft für Jahrzehnte.
+    Ist er beschlossen, richten sich die einzelnen Baugenehmigungen danach. Mitreden lohnt sich deshalb vorher.
+
+p Dafür gibt es bis zu zwei Gelegenheiten:
+
+ol
+  li
+    strong> Öffentliche Plandiskussion (ÖPD):
+    ' Am Anfang stellt der Bezirk erste Ideen vor, meist an einem Abend vor Ort. Sie können Fragen stellen und
+      Anregungen geben, die protokolliert und im zuständigen Ausschuss beraten werden.
+  li
+    strong> Veröffentlichung des Entwurfs:
+    ' Der fertige Entwurf steht in der Regel 30 Tage im Internet. In dieser Zeit können Sie eine Stellungnahme
+      abgeben, am einfachsten online über
+    = link_to 'DiPlanBeteiligung Hamburg', 'https://hh.beteiligung.diplanung.de/'
+    '. Eine Registrierung ist nicht nötig.
+
+p
+  strong So schreiben Sie eine Stellungnahme
+ul
+  li Nennen Sie den Plan, zum Beispiel „Barmbek-Süd 4“.
+  li Beschreiben Sie, wie die Planung Sie oder Ihre Umgebung betrifft, etwa durch Verkehr, Schatten, Lärm oder den Verlust von Bäumen.
+  li Sagen Sie, was anders werden soll.
+  li Halten Sie die Frist ein. Was Sie nicht rechtzeitig vorbringen, können Sie später vor Gericht meist nicht mehr geltend machen.
+
+p
+  | Ein Anwalt ist dafür nicht nötig. Die Verwaltung prüft jede rechtzeitige Stellungnahme und wägt sie gegen andere
+    Interessen ab. Das Ergebnis wird Ihnen mitgeteilt. Es ist keine Abstimmung: Gute Gründe zählen mehr als die Zahl
+    der Schreiben.
+
+p.small.text-secondary
+  ' Ende 2026 wurde das
+  => link_to 'Baugesetzbuch', 'https://www.gesetze-im-internet.de/bbaug/__3.html'
+  ' geändert: Die frühe Diskussion ist seitdem freiwillig, und Stellungnahmen sollen online eingehen. Für Pläne, die
+    vorher begonnen wurden, gelten meist noch die alten Regeln. Maßgeblich ist die Bekanntmachung des jeweiligen Plans.
+
+- if @district
+  ul.list-unstyled.border-start.border-3.ps-3
+    li= link_to "#{@contacts.plans.label} in #{@district.name}", @contacts.plans.url
+- else
+  p.mb-1 Bebauungspläne im Verfahren auf den Seiten der Bezirksämter:
+  ul
+    - District.by_order.each do |district|
+      li= link_to district.name, ParticipationContacts.for(district).plans.url
+
+p
+  ' Einige Pläne stellt der Senat selbst auf, sie stehen auf einer
+  = link_to 'eigenen Liste', 'https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-stadtentwicklung-und-wohnen/themen/stadtentwicklung/bauleitplanung/bebauungsplaene-bsw-185890'
+  '.
 
 h3.h5 Themen, um die sich andere Stellen kümmern
 
 p
   ' Für Müll und Verschmutzung im öffentlichen Raum hat die Stadtreinigung die Hotline "Saubere Stadt" mit der
     Telefonnummer 25761111 und ein
-  => link_to 'Kontaktformular "Saubere Stadt"', 'https://www.stadtreinigung.hamburg/kontakt/kontaktformular.html?kontakt=Verschmutzungshotline'
+  => link_to 'Kontaktformular "Saubere Stadt"', 'https://www.stadtreinigung.hamburg/kontakt/'
   ' im Internet eingerichtet und eine App bereitgestellt.
 
 p
   ' Schäden oder Einschränkungen an der öffentlichen Infrastruktur (Straßen, Laternen, Bänken, Schildern usw.)
     können Sie online über den
-  => link_to '"Melde-Michel"', 'https://www.hamburg.de/melde-michel/'
+  => link_to '"Melde-Michel"', 'https://www.hamburg.de/verkehr/melde-michel'
   ' mitteilen.
 
-h3.h5#beiraete Mitgliedschaft in Beiräten
+h3.h5#beiraete Beiräte
 
 p
-  | Zusätzlich zu den Ausschüssen gibt es in den Bezirken Beiräte, die die Ausschüsse zu bestimmten Themen beraten
-    und die aus separat gewählten (nicht politischen) Mitgliedern bestehen oder einfach offen für alle
-    Interessierten sind. Sie bringen die Perspektiven von Hamburgerinnen und Hamburgern ein, die ansonsten häufig
-    unterrepräsentiert sind, wie z.B. Seniorinnen und Senioren, Jugendliche oder wegen ausländischer
-    Staatsbürgerschaft nicht Wahlberechtigte, oder sorgen für eine stärkere Beteiligung vor Ort (z.B.
-    Stadtteilräte).
+  | Beiräte beraten die Bezirksversammlung und das Bezirksamt. Sie bringen Sichtweisen ein, die sonst leicht fehlen,
+    zum Beispiel von älteren Menschen, Menschen mit Behinderungen oder Menschen ohne deutsche Staatsbürgerschaft.
+    Einen Bezirks-Seniorenbeirat gibt es in jedem Bezirk, die übrigen Beiräte sind von Bezirk zu Bezirk verschieden.
 
 p
-  | Diese Beiräte gibt es in den Bezirken. Die Links führen zu Webseiten mit Infos zum Mitmachen:
+  | In manchen Stadtteilen gibt es außerdem Stadtteil- oder Quartiersbeiräte, auch Stadtteilrat oder
+    Stadtteilkonferenz genannt. Dort geht es um das, was direkt vor der Haustür passiert. Die meisten Treffen sind
+    offen für alle, die dort wohnen oder arbeiten: ein guter Einstieg, wenn Sie zum ersten Mal mitmachen möchten.
 
 - if @district
-  ul.list-unstyled.border-start.border-3.ps-3
-    - @contacts.councils.each do |council|
-      li.mb-2
-        strong.d-block= council.name
-        = link_to council.label, council.url
-        - if council.contact
-          .small.text-secondary= council.contact
+  = render 'pages/councils', heading: 'Für den ganzen Bezirk', councils: @contacts.councils
+  = render 'pages/councils', heading: 'In den Stadtteilen', councils: @contacts.quarter_councils
 - else
   = render 'pages/district_links', anchor: 'beiraete'
+
+p
+  ' Viele Stadtteilbeiräte stellen sich beim
+  => link_to 'Netzwerk Hamburger Stadtteilbeiräte', 'https://stadtteilbeiraete-hamburg.de/die-beiraete/'
+  ' vor.
 
 h3.h5 Weitere Beteiligungsmöglichkeiten
 
@@ -99,16 +159,21 @@ p
 p
   strong Bürgerbegehren und Bürgerentscheide
 p
-  | Bürgerbegehren und anschließende Bürgerentscheide sind auch auf Bezirksebene möglich. Damit können
-    wahlberechtigte Einwohnerinnen und Einwohner im Zuständigkeitsbereich der Bezirksversammlung direkt
-    Entscheidungen bewirken. Das Bürgerbegehren ist der erste Schritt, es ist ein Antrag auf Durchführung eines
-    Bürgerentscheides. Dafür müssen innerhalb von sechs Monaten je nach Größe des Bezirks Unterschriften von
-    mindestens 2% bis 3% der wahlberechtigten Einwohnerinnen und Einwohner des Bezirks gesammelt werden.
-    Anschließend kann die Bezirksversammlung dem Anliegen direkt zustimmen oder einen Bürgerentscheid
-    durchführen. Das Bürgerbegehren muss schriftlich von drei Personen beim Bezirksamt angemeldet werden.
+  | Mit einem Bürgerbegehren können Wahlberechtigte eines Bezirks einen Bürgerentscheid beantragen, also eine
+    Abstimmung über eine Frage, die sonst die Bezirksversammlung entscheidet. Ausgenommen sind Personalentscheidungen
+    und der Haushalt.
+ol
+  li Drei Wahlberechtigte zeigen das Bürgerbegehren schriftlich beim Bezirksamt an.
+  li
+    | Innerhalb von sechs Monaten müssen genug Wahlberechtigte unterschreiben: 2 % in Bezirken mit mehr als 300.000
+      Einwohnerinnen und Einwohnern (Hamburg-Mitte, Hamburg-Nord und Wandsbek), 3 % in den anderen.
+  li Stimmt die Bezirksversammlung dem Anliegen nicht zu, kommt es zum Bürgerentscheid. Es entscheidet die Mehrheit der gültigen Stimmen.
+p
+  | Ein Bürgerentscheid wirkt wie ein Beschluss der Bezirksversammlung. Er hat damit auch dieselben Grenzen: Der Senat
+    kann eine Angelegenheit an sich ziehen und anders entscheiden.
 p
   ' Detaillierte Infos und Beratung zum Vorgehen hat der Verein Mehr Demokratie e.V.
-  = link_to 'zusammengestellt', 'https://hh.mehr-demokratie.de/themen/direkte-demokratie/buergerbegehren'
+  = link_to 'zusammengestellt', 'https://hamburg.mehr-demokratie.de/mehr-wissen/direkte-demokratie/buergerbegehren'
   '.
 
 p
@@ -142,5 +207,7 @@ ul
     p
       => fund.text
       = link_to fund.label, fund.url
+      - if fund.note
+        .small.text-secondary= fund.note
 - else
   = render 'pages/district_links', anchor: 'foerderung'

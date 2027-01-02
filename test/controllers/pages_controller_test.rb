@@ -86,6 +86,29 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select 'a', text: 'hamburg.de – Fördermittel Harburg', count: 0
   end
 
+  test 'participation links the Bebauungspläne in progress of each Bezirk, or of the current one' do
+    plans = ParticipationContacts.for(districts(:hamburg_nord)).plans.url
+
+    get participation_path
+    assert_select '#bebauungsplaene', count: 1
+    assert_select 'a[href=?]', plans, count: 1
+
+    get participation_path(district: districts(:hamburg_nord))
+    assert_select 'a[href=?]', plans, text: 'Bebauungspläne im Verfahren in Hamburg-Nord', count: 1
+  end
+
+  test 'participation lists the councils of a Bezirk, and a Drucksache for those without a website' do
+    eimsbuettel = District.create!(name: 'Eimsbüttel', allris_base_url: 'https://example.org')
+    District.instance_variable_set(:@districts, nil)
+
+    get participation_path(district: eimsbuettel)
+
+    assert_select 'strong', text: 'Quartiersbeirat Eidelstedt-Nord', count: 1
+    assert_select 'a[href=?]', search_path(district: eimsbuettel, q: '22-1111'), count: 1
+  ensure
+    District.instance_variable_set(:@districts, nil)
+  end
+
   test 'participation in a Bezirk lists its next public meetings with their question time' do
     meeting = meetings(:bv_oct)
     meeting.update!(date: 3.days.from_now.to_date)
