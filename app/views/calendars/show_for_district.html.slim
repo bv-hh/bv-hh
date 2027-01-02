@@ -1,4 +1,4 @@
-= page_header 'Kalender', crumbs: ['Kalender'] do
+= page_header 'Termine', crumbs: ['Termine'], actions: render('meetings/view_switch', current: :calendar) do
   = "Sitzungen in #{@district.name}"
 
 = render partial: 'date_selector'

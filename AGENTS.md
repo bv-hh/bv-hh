@@ -231,6 +231,10 @@ redirect alone does not prove a page non-public, yet
   search field in the hero sets `@hero_search`, and the layout then leaves out
   the navbar search. Every other page starts with `page_header`
   (`PageHeaderHelper`, breadcrumbs included); hero pages use its `breadcrumbs`.
+- Items in the first navigation row must work without a Bezirk; pages that need
+  one go in the second. List a new index page in
+  `NavigationHelper::SWITCHABLE_PAGES`, or the Bezirk menu leaves it for the
+  start page.
 - Chips for places, Stadtteile, topics and Bezirke come from `ChipHelper`.
   Lists of Drucksachen render `documents/_item` (full or compact) and load
   their rows with `Document.for_list`. `/kitchensink` shows all of them with

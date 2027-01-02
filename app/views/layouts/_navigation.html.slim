@@ -1,0 +1,51 @@
+/ The two rows of the navigation, see NavigationHelper. Below lg the first one
+/ collapses behind two buttons, search and menu, while the Bezirk menu and the
+/ second row stay in view.
+header.site-header.sticky-top
+  nav.navbar.navbar-dark.navbar-expand-lg aria-label='Hauptmenü'
+    .container-lg
+      = link_to 'BV-HH', @district ? root_with_district_path(district: @district) : root_path, class: 'navbar-brand me-auto me-lg-3'
+
+      .dropdown.order-lg-last.ms-lg-3
+        button.btn.btn-sm.btn-outline-light.dropdown-toggle#district-menu type='button' data-bs-toggle='dropdown' aria-expanded='false'
+          span.visually-hidden> Bezirk:
+          = @district&.name || 'Alle Bezirke'
+        ul.dropdown-menu.dropdown-menu-end aria-labelledby='district-menu'
+          = district_menu_item 'Alle Bezirke', nil, selected: @district.nil?
+          li
+            hr.dropdown-divider
+          - District.by_order.each do |district|
+            = district_menu_item district.name, district, selected: district == @district
+          li
+            hr.dropdown-divider
+          li
+            = link_to 'Welcher Bezirk ist meiner?', map_path(district: nil), class: 'dropdown-item'
+
+      - unless @hero_search
+        button.navbar-toggler.border-0.px-2.ms-1 type='button' data-bs-toggle='collapse' data-bs-target='#navbar-search' aria-controls='navbar-search' aria-expanded='false' aria-label='Suche'
+          = icon('fas', 'search')
+      button.navbar-toggler.border-0.px-2.ms-1 type='button' data-bs-toggle='collapse' data-bs-target='#navbar-menu' aria-controls='navbar-menu' aria-expanded='false' aria-label='Menü'
+        span.navbar-toggler-icon
+
+      .collapse.navbar-collapse#navbar-menu
+        ul.navbar-nav
+          = main_nav_links
+
+      / A page with its own search field in the content (@hero_search) leaves
+      / this one out: application.js wires the typeahead to the first
+      / input.search-input, and two on one page would be redundant anyway.
+      - unless @hero_search
+        .collapse.navbar-collapse.flex-lg-grow-0#navbar-search
+          = form_tag search_path, method: :get, class: 'd-flex gap-2 py-2 py-lg-0', role: 'search' do
+            .flex-grow-1
+              = text_field_tag :q, @term, class: 'form-control search-input', type: :search, placeholder: 'Suche',
+                  'aria-label': 'Suche', data: search_input_data, autocomplete: 'off'
+            button.btn.btn-primary type='submit' aria-label='Suchen'
+              = icon('fas', 'search')
+
+  - if @district
+    nav.district-nav.navbar-dark aria-label="Bezirk #{@district.name}"
+      .container-lg.d-flex.align-items-center
+        span.district-nav-label.d-none.d-lg-inline aria-hidden='true' = @district.name
+        ul.navbar-nav.flex-row.flex-nowrap.overflow-x-auto
+          = district_nav_links(@district)

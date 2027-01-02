@@ -1,4 +1,4 @@
-= page_header 'Sitzungen', crumbs: ['Sitzungen'] do
+= page_header 'Sitzungen', crumbs: ['Sitzungen'], actions: render('meetings/view_switch', current: :list) do
   = "#{number_with_delimiter @meetings.total_count} Sitzungen der Bezirksversammlung und ihrer Ausschüsse"
 
 .row.border-bottom.font-weight-bold

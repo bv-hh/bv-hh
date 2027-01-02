@@ -13,11 +13,23 @@ document.addEventListener("turbo:load", function() {
     new bootstrap.Tooltip(el);
   });
   initSearch();
+  showCurrentDistrictPage();
 });
 
 document.addEventListener("turbo:before-cache", function () {
   $('[data-bs-toggle="tooltip"]').tooltip('hide');
 });
+
+// On a phone the row of the Bezirk's pages is wider than the screen: scroll it
+// sideways to the current one.
+function showCurrentDistrictPage() {
+  const link = document.querySelector(".district-nav [aria-current]");
+  if (!link) return;
+
+  const row = link.closest(".navbar-nav");
+  const offset = link.getBoundingClientRect().left - row.getBoundingClientRect().left;
+  row.scrollLeft += offset - (row.clientWidth - link.offsetWidth) / 2;
+}
 
 function initSearch() {
   var documentsSuggestSource = $('input.search-input').data('suggest-documents');

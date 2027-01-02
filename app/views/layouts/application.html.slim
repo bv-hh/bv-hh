@@ -29,58 +29,9 @@ html lang='de'
 
   - css_classes = [controller_path.gsub('/', '-'), action_name].map{|s| s.gsub('_', '-')}
   body class=css_classes
-    nav.navbar.navbar-dark.navbar-expand-md.fixed-top
-      .container-lg
-        - actual_root_path = @district.present? ? root_with_district_path(district: @district) : root_path
-        = link_to 'BV-HH', actual_root_path, class: 'navbar-brand d-md-none d-lg-inline'
+    = render 'layouts/navigation'
 
-        button.navbar-toggler type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
-          span.navbar-toggler-icon
-        .collapse.navbar-collapse#navbarNavDropdown
-          / A page with its own search field in the content (@hero_search) leaves
-          / this one out: application.js wires the typeahead to the first
-          / input.search-input, and two on one page would be redundant anyway.
-          - unless @hero_search
-            = form_tag search_path, method: :get, class: 'd-flex' do
-              .me-2.d-inline-block
-                = text_field_tag :q, @term, class: 'form-control search-input', type: :search, placeholder: 'Suche',
-                    data: search_input_data, autocomplete: 'off'
-              button.btn.btn-primary.my-2.my-sm-0 type="submit"
-                = icon('fas', 'search')
-
-          ul.navbar-nav.me-auto
-            li.nav-item
-              = link_to 'Kalender', calendar_path, class: "nav-link"
-            li.nav-item
-              = link_to 'Karte', map_path, class: "nav-link"
-            li.nav-item
-              = link_to 'Drucksachen', documents_path, class: "nav-link #{@district.present? ? nil : 'disabled'}"
-            li.nav-item
-              = link_to 'Sitzungen', meetings_path, class: "nav-link #{@district.present? ? nil : 'disabled'}"
-            li.nav-item
-              = link_to 'Gremien', committees_path, class: "nav-link #{@district.present? ? nil : 'disabled'}"
-            li.nav-item
-              = link_to 'Fraktionen/Gruppen', parties_path, class: "nav-link #{@district.present? ? nil : 'disabled'}"
-            li.nav-item
-              = link_to 'Statistik', statistics_path, class: "nav-link"
-
-          ul.navbar-nav
-            li.nav-item.dropdown
-              a.nav-link.dropdown-toggle#navbarDropdownMenuLink(role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false")
-                - if @district.present?
-                  = @district.name
-                - else
-                  | Bezirk wählen
-              ul.dropdown-menu(aria-labelledby="navbarDropdownMenuLink")
-                - District.by_order.each do |district|
-                  li
-                    = link_to district.name, root_with_district_path(district: district), class: 'dropdown-item'
-                li
-                  hr.dropdown-divider
-                li
-                  = link_to 'Übersicht', root_path(district: nil), class: 'dropdown-item'
-
-    .container.py-4.mt-5
+    .container.py-4
       = yield
 
     footer
@@ -88,8 +39,9 @@ html lang='de'
         .float-end
           p
             = link_to 'Was soll das Ganze?', about_path(district: nil), class: 'px-1 text-reset'
-            => link_to 'Bezirkspolitik', district_politics_path(district: nil), class: 'px-1 text-reset'
-            => link_to 'Beteiligung', participation_path(district: nil), class: 'px-1 text-reset'
+            => link_to 'So funktioniert’s', district_politics_path(district: nil), class: 'px-1 text-reset'
+            => link_to 'Mitmachen', participation_path(district: nil), class: 'px-1 text-reset'
+            => link_to 'Statistik', statistics_path(district: nil), class: 'px-1 text-reset'
             => link_to 'Transparenz', transparency_path(district: nil), class: 'px-1 text-reset'
             => link_to 'Feed', feed_path(district: nil), class: 'px-1 text-reset'
             => link_to 'MCP', mcp_path(district: nil), class: 'px-1 text-reset'

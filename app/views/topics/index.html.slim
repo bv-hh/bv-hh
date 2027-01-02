@@ -1,0 +1,12 @@
+= page_header 'Themen', crumbs: ['Themen'] do
+  = "Worüber #{@district ? "in #{@district.name}" : 'in den sieben Bezirken'} beraten wird, die häufigsten Themen zuerst"
+
+- if @topic_counts.any?
+  = render 'topics/bars', items: @topic_counts, top: @topic_counts.size, url: ->(topic) { topic_path(topic:) }
+- else
+  p Bisher sind keine Drucksachen einem Thema zugeordnet.
+
+p.small.text-secondary.mt-4
+  | Die Zahlen zählen Drucksachen: Anträge, Anfragen und Vorlagen, mit denen sich eine Bezirksversammlung oder ihre
+    Ausschüsse befassen. Die Themen werden automatisch zugeordnet. Eine Drucksache kann zu mehreren Themen gehören oder
+    zu keinem.
