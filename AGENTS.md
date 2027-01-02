@@ -82,7 +82,7 @@ The UI is German, the code English.
 ```bash
 bin/rails test                                   # unit, controller, model tests
 bin/rails test test/models/document_test.rb:42   # one file or test
-bin/rails test:system                            # system tests (Chrome); none written yet
+bin/rails test:system                            # system tests, headless Chrome (HEADED=1 to watch)
 bundle exec rubocop                              # lint
 ```
 
@@ -219,6 +219,12 @@ redirect alone does not prove a page non-public, yet
   gazetteers memoize per process. A test that changes such a row must clear
   the memo, or the code under test keeps the old record. Time-dependent tests
   use `travel_to`.
+- **System tests** (`test/system`) are for what needs a browser: menus, the
+  phone layout (`use_phone`), the keyboard, JavaScript. Everything else belongs
+  in the faster controller and integration tests. A browser console error fails
+  the test, and the browser cannot reach other hosts, so map tiles stay empty.
+  A failure prints the path of a screenshot and of the page's HTML;
+  `take_screenshot` does the same anywhere in a test.
 
 ### UI conventions
 
