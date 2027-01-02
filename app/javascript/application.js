@@ -13,23 +13,16 @@ document.addEventListener("turbo:load", function() {
     new bootstrap.Tooltip(el);
   });
   initSearch();
-  showCurrentDistrictPage();
 });
 
 document.addEventListener("turbo:before-cache", function () {
   $('[data-bs-toggle="tooltip"]').tooltip('hide');
 });
 
-// On a phone the row of the Bezirk's pages is wider than the screen: scroll it
-// sideways to the current one.
-function showCurrentDistrictPage() {
-  const link = document.querySelector(".district-nav [aria-current]");
-  if (!link) return;
-
-  const row = link.closest(".navbar-nav");
-  const offset = link.getBoundingClientRect().left - row.getBoundingClientRect().left;
-  row.scrollLeft += offset - (row.clientWidth - link.offsetWidth) / 2;
-}
+// The search button of the navigation, on a page with a search field of its own.
+document.addEventListener("click", function (event) {
+  if (event.target.closest("[data-focus-search]")) document.getElementById("hero-search").focus();
+});
 
 function initSearch() {
   var documentsSuggestSource = $('input.search-input').data('suggest-documents');
@@ -62,7 +55,7 @@ function initSearch() {
     templates: {
       notFound: function(query) {
         var searchUri = searchSource.replace('QUERY', encodeURIComponent(query.query));
-        var emplate = '<div class="nothing-found">Nach <a href="' + searchUri + '">'; template += '"' + query.query + '" in allen Drucksachen suchen';
+        var template = '<div class="nothing-found">Nach <a href="' + searchUri + '">'; template += '"' + query.query + '" in allen Drucksachen suchen';
         template += '</a> (Enter)</div>';
         return template;
       },

@@ -51,6 +51,7 @@ class NavigationSystemTest < ApplicationSystemTestCase
     visit statistics_path(district: @nord)
 
     within('.district-nav') { assert_link 'Statistik', obscured: false }
+    assert_selector '.district-nav .more-before:not(.more-after)'
     assert_no_selector '#navbar-menu'
     assert_no_sideways_scroll
   end
@@ -76,6 +77,26 @@ class NavigationSystemTest < ApplicationSystemTestCase
 
     assert_selector '.tt-suggestion', text: '21-4776'
     assert_fits_screen '.tt-menu'
+  end
+
+  test 'on a phone the search button leads to the field of a page that has its own' do
+    use_phone
+
+    [root_path, root_with_district_path(district: @nord)].each do |path|
+      visit path
+      click_on 'Suche'
+
+      assert_selector '#hero-search:focus', obscured: false
+    end
+  end
+
+  test 'a search without suggestions offers to search all Drucksachen and minutes' do
+    visit about_path
+
+    fill_in 'Suche', with: 'xyzzy'
+
+    assert_link '"xyzzy" in allen Drucksachen suchen'
+    assert_link '"xyzzy" in allen Protokollen suchen'
   end
 
   test 'the suggestions of the narrow search field stay on the screen' do
