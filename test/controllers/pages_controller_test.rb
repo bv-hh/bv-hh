@@ -73,6 +73,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
     assert_select "a[href='#andere-stellen']", count: 1
     assert_select '#andere-stellen', count: 1
+    assert_select 'dt', text: 'Falschparker', count: 1
+    assert_select 'dd a', text: 'Melde-Michel', count: 1
     assert_select "a[href^='mailto:']", count: 0
   end
 

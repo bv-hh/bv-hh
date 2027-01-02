@@ -46,9 +46,9 @@ p
     Fachausschuss zugewiesen, der darüber berät. Dabei können Sie meist zuhören, und Sie erfahren das Ergebnis.
 p
   strong> Erst prüfen, wer zuständig ist:
-  ' Für manche Anliegen ist der Bezirk nicht zuständig, dann kann auch ein Ausschuss wenig tun. Müll auf der Straße
-    oder eine kaputte Laterne melden Sie schneller direkt bei den
-  = link_to 'zuständigen Stellen', '#andere-stellen'
+  ' Für manche Anliegen ist der Bezirk nicht zuständig, dann kann auch ein Ausschuss wenig tun. Das gilt zum
+    Beispiel für Müll, kaputte Laternen, Falschparker und Tempolimits.
+  = link_to 'Hier finden Sie die richtige Stelle', '#andere-stellen'
   | .
 
 - if @district
@@ -118,16 +118,12 @@ p
 h3.h5#andere-stellen Themen, um die sich andere Stellen kümmern
 
 p
-  ' Für Müll und Verschmutzung im öffentlichen Raum hat die Stadtreinigung die Hotline "Saubere Stadt" mit der
-    Telefonnummer 25761111 und ein
-  => link_to 'Kontaktformular "Saubere Stadt"', 'https://www.stadtreinigung.hamburg/kontakt/'
-  ' im Internet eingerichtet und eine App bereitgestellt.
+  | Für diese Anliegen sind Bezirksversammlung und Ausschüsse meist nicht zuständig. Hier kommen Sie schneller ans Ziel:
+
+= render 'pages/other_offices'
 
 p
-  ' Schäden oder Einschränkungen an der öffentlichen Infrastruktur (Straßen, Laternen, Bänken, Schildern usw.)
-    können Sie online über den
-  => link_to '"Melde-Michel"', 'https://www.hamburg.de/verkehr/melde-michel'
-  ' mitteilen.
+  | Sie wissen nicht, wer zuständig ist? Die Behördennummer 115 hilft weiter.
 
 h3.h5#beiraete Beiräte
 
