@@ -24,12 +24,12 @@ header.site-header.sticky-top
       / The button is there on every page, so that the header does not change from
       / page to page. With @hero_search it leads to the field in the content.
       - if @hero_search
-        button.navbar-toggler.border-0.px-2.ms-1 type='button' data-focus-search='' aria-label='Suche'
+        button.navbar-toggler.border-0.px-2.ms-2 type='button' data-focus-search='' aria-label='Suche'
           = icon('fas', 'search')
       - else
-        button.navbar-toggler.border-0.px-2.ms-1 type='button' data-bs-toggle='collapse' data-bs-target='#navbar-search' aria-controls='navbar-search' aria-expanded='false' aria-label='Suche'
+        button.navbar-toggler.border-0.px-2.ms-2 type='button' data-bs-toggle='collapse' data-bs-target='#navbar-search' aria-controls='navbar-search' aria-expanded='false' aria-label='Suche'
           = icon('fas', 'search')
-      button.navbar-toggler.border-0.px-2.ms-1 type='button' data-bs-toggle='collapse' data-bs-target='#navbar-menu' aria-controls='navbar-menu' aria-expanded='false' aria-label='Menü'
+      button.navbar-toggler.border-0.ps-1.pe-2 type='button' data-bs-toggle='collapse' data-bs-target='#navbar-menu' aria-controls='navbar-menu' aria-expanded='false' aria-label='Menü'
         span.navbar-toggler-icon
 
       .collapse.navbar-collapse#navbar-menu
