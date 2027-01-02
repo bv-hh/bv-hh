@@ -94,7 +94,7 @@ Danach startet `bin/rails server` die Anwendung wie gewohnt.
 
 ```bash
 bin/rails test           # Unit- und Controller-Tests
-bin/rails test:system    # Systemtests (Chrome)
+bin/rails test:system    # Systemtests (Chrome ohne Fenster, mit HEADED=1 sichtbar)
 bundle exec rubocop      # Linter
 ```
 

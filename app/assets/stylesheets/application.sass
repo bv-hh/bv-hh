@@ -26,8 +26,100 @@ $accordion-icon-active-color: $accordion-button-active-color
 @import 'font-awesome-sprockets'
 @import 'font-awesome'
 
-.navbar
+.site-header
   background-color: $blue
+
+  // Bootstrap's 55% white is hard to read on the navy, and its active menu
+  // item is $primary, the red.
+  .navbar-nav
+    --bs-nav-link-color: #{rgba($white, .8)}
+    --bs-navbar-color: #{rgba($white, .8)}
+
+  .dropdown-menu
+    --bs-dropdown-link-active-bg: #{$blue}
+    // The header is sticky, so scrolling the page never shows the end of a
+    // menu longer than the screen (a phone held sideways).
+    max-height: calc(100dvh - 4rem)
+    overflow-y: auto
+
+  // The search icon as dim as the bars of the menu button next to it.
+  .navbar-toggler
+    color: $navbar-dark-icon-color
+
+  .nav-link
+    white-space: nowrap
+
+  .nav-link.active
+    font-weight: 700
+
+  // From lg up the field is narrow and near the right edge: its suggestions
+  // are wider and open to the left. The typeahead sets left inline.
+  .twitter-typeahead
+    width: 100%
+
+    .tt-menu
+      left: auto !important
+      right: 0
+      width: 100%
+
+      +media-breakpoint-up(lg)
+        width: 36rem
+
+    .tt-suggestion
+      white-space: normal
+
+    .title
+      max-width: none
+
+  +media-breakpoint-up(lg)
+    #navbar-search form
+      width: 13rem
+
+  +media-breakpoint-up(xl)
+    #navbar-search form
+      width: 18rem
+
+// The second row of the navigation: the pages of the current Bezirk. On a
+// phone it scrolls sideways instead of wrapping or collapsing.
+.district-nav
+  border-top: 1px solid rgba($white, .15)
+  background-color: shade-color($blue, 25%)
+
+  .navbar-nav
+    --fade-before: 0px
+    --fade-after: 0px
+    scrollbar-width: none
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-before), #000 calc(100% - var(--fade-after)), transparent)
+
+    // Set by scroll_row_controller.js.
+    &.more-before
+      --fade-before: 2.5rem
+
+    &.more-after
+      --fade-after: 2.5rem
+
+  .nav-link
+    padding: .5rem .75rem
+
+  .nav-item:first-child .nav-link
+    padding-left: 0
+
+    +media-breakpoint-up(lg)
+      padding-left: .75rem
+
+.district-nav-label
+  color: $white
+  font-weight: 700
+  white-space: nowrap
+
+// Keeps the target of an anchor, and a focused field, clear of the sticky
+// header.
+html
+  scroll-padding-top: 7rem
+
+// Seven page links are wider than the smallest phones.
+.pagination
+  flex-wrap: wrap
 
 // Turbo's own default is blue. Its style element goes first in the head, so
 // this rule wins at the same specificity.
@@ -101,8 +193,6 @@ $example-hover-bg: tint-color($light-blue, 80%)
 
 a.anchor
   display: block
-  position: relative
-  top: -100px
   visibility: hidden
 
 

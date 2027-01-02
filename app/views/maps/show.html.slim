@@ -21,7 +21,7 @@ div data-controller='map' data-map-bounds-value=@bounds.to_json data-map-city-va
       .btn-group.w-100 role='group' aria-labelledby='map-range-label'
         - MapQuery::RANGES.each do |value, label|
           = radio_button_tag :zeitraum, value, @query.range == value, class: 'btn-check', id: "map-range-#{value}"
-          label.btn.btn-outline-secondary for="map-range-#{value}"= label
+          label.btn.btn-outline-secondary.px-1.px-sm-3 for="map-range-#{value}"= label
 
     .col-sm-5.col-lg-3
       label.form-label.small.fw-semibold for='map-topic' Thema

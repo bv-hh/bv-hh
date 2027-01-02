@@ -9,6 +9,33 @@ class TopicsControllerTest < ActionDispatch::IntegrationTest
     documents(:document_4).update_columns(topics: %w[gruen]) # rubocop:disable Rails/SkipsModelValidations
   end
 
+  test 'GET index links to the topics of all of Hamburg' do
+    get '/themen'
+
+    assert_response :success
+    assert_select "a[href='/themen/strassenverkehr']"
+  end
+
+  test 'GET index links to the topics within a district' do
+    get topics_path(district: districts(:hamburg_nord))
+
+    assert_response :success
+    assert_select "a[href='#{topic_path(topic: 'strassenverkehr', district: districts(:hamburg_nord))}']"
+  end
+
+  test 'GET index without any topics' do
+    Document.update_all(topics: [])
+    get '/themen'
+
+    assert_response :success
+  end
+
+  test 'GET index of an unknown district is a 404' do
+    get '/gibtsnicht/themen'
+
+    assert_response :not_found
+  end
+
   test 'GET show lists the documents of the district tagged with the topic' do
     get topic_path(topic: 'strassenverkehr', district: districts(:hamburg_nord))
 

@@ -86,6 +86,8 @@ Rails.application.routes.draw do
 
     resource :statistics, only: :show
 
+    get 'themen' => 'topics#index', as: :topics, format: false
+
     # HTML only: without format: false, /themen/radverkehr.rss would reach the
     # controller and be bounced to the HTML page.
     get 'themen/:topic' => 'topics#show', as: :topic, format: false

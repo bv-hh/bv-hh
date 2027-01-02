@@ -6,6 +6,14 @@
 class TopicsController < ApplicationController
   PER_PAGE = 25
 
+  def index
+    # /themen is all of Hamburg; /<anything else>/themen is no page at all.
+    raise ActionController::RoutingError, "#{request.path}: no such district" if params[:district].present? && @district.nil?
+
+    @topic_counts = cached_topic_counts(:district, @district&.id) { @district ? @district.documents.complete : Document.complete }
+    @title = "Themen der Bezirkspolitik in #{@district&.name || 'Hamburg'}"
+  end
+
   def show
     @topic = Topic.lookup(params[:topic])
     raise ActiveRecord::RecordNotFound if @topic.blank?

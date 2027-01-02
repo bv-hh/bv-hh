@@ -1,0 +1,6 @@
+/ The meetings of a Bezirk as a calendar (menu item Termine) or as a list
+/ (Sitzungen). current is :calendar or :list.
+.btn-group role='group' aria-label='Ansicht'
+  - [[:calendar, 'Kalender', calendar_path], [:list, 'Liste', meetings_path]].each do |view, label, path|
+    = link_to label, path, class: "btn btn-sm btn-#{'outline-' unless view == current}secondary",
+        'aria-current': ('page' if view == current)

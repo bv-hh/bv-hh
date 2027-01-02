@@ -61,13 +61,6 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select 'nav input.search-input', count: 1
   end
 
-  test 'the district menu ends with a link to the overview' do
-    get about_path
-
-    assert_select '.dropdown-menu li:last-child a.dropdown-item[href=?]', root_path, text: 'Übersicht'
-    assert_select '.dropdown-menu hr.dropdown-divider', count: 1
-  end
-
   %i[imprint privacy about transparency mcp district_politics participation].each do |action|
     test "GET #{action}" do
       get send(:"#{action}_path")
