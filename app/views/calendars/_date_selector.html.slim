@@ -1,11 +1,33 @@
-.years.btn-group.me-3
-  - @years.each do |year|
-    - btn_type = @date.year == year ? 'secondary' : 'outline-secondary'
-    = link_to year, calendar_path(year: year, month: @date.month), class: "btn btn-#{btn_type}"
+/ Every year and month at a click from lg up. Below, where the buttons do not
+/ fit, two menus between arrows for the month before and after.
+.d-none.d-lg-block
+  .years.btn-group.me-3
+    - @years.each do |year|
+      - btn_type = @date.year == year ? 'secondary' : 'outline-secondary'
+      = link_to year, calendar_path(year: year, month: @date.month), class: "btn btn-#{btn_type}"
 
-.months.btn-group
-  - (1..12).each do |month|
-    - btn_type = @date.month == month ? 'secondary' : 'outline-secondary'
-    = link_to month, calendar_path(month: month, year: @date.year), class: "btn btn-#{btn_type}"
+  .months.btn-group
+    - (1..12).each do |month|
+      - btn_type = @date.month == month ? 'secondary' : 'outline-secondary'
+      = link_to month, calendar_path(month: month, year: @date.year), class: "btn btn-#{btn_type}"
 
-
+nav.calendar-pager.d-flex.d-lg-none.gap-2 aria-label='Monat wählen'
+  - previous_month = @date.prev_month
+  - if @years.include?(previous_month.year)
+    = link_to calendar_path(year: previous_month.year, month: previous_month.month), class: 'btn btn-outline-secondary', 'aria-label': 'Voriger Monat' do
+      = icon('fas', 'chevron-left')
+  .dropdown.flex-grow-1
+    button.btn.btn-outline-secondary.dropdown-toggle.w-100 type='button' data-bs-toggle='dropdown' aria-expanded='false' = l(@date, format: '%B')
+    ul.dropdown-menu
+      - (1..12).each do |month|
+        li= link_to l(Date.new(@date.year, month), format: '%B'), calendar_path(year: @date.year, month:), class: 'dropdown-item',
+              'aria-current': ('true' if month == @date.month)
+  .dropdown
+    button.btn.btn-outline-secondary.dropdown-toggle type='button' data-bs-toggle='dropdown' aria-expanded='false' = @date.year
+    ul.dropdown-menu.dropdown-menu-end
+      - @years.each do |year|
+        li= link_to year, calendar_path(year:, month: @date.month), class: 'dropdown-item', 'aria-current': ('true' if year == @date.year)
+  - next_month = @date.next_month
+  - if @years.include?(next_month.year)
+    = link_to calendar_path(year: next_month.year, month: next_month.month), class: 'btn btn-outline-secondary', 'aria-label': 'Nächster Monat' do
+      = icon('fas', 'chevron-right')

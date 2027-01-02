@@ -1,0 +1,24 @@
+/ The month of all Bezirke as a list, for screens too narrow for a column per
+/ Bezirk. Days without a meeting are left out.
+- days = (@date.beginning_of_month..@date.end_of_month).select { |day| @meetings[day].present? }
+- next_day = days.find { |day| day >= Time.zone.today } if @date.beginning_of_month == Time.zone.today.beginning_of_month
+
+- if days.empty?
+  p.text-secondary In diesem Monat sind keine Sitzungen bekannt.
+- if next_day && next_day != days.first
+  p= link_to 'Zu den nächsten Sitzungen', '#naechste'
+
+- days.each do |day|
+  section.mb-4 id=('naechste' if day == next_day)
+    h2.h6.mb-1
+      = l(day, format: '%A, %-d. %B')
+      - if day == Time.zone.today
+        span.badge.text-bg-brand.ms-2 Heute
+    .list-group.list-group-flush
+      - @meetings[day].sort_by { |meeting| [meeting.start_time ? 0 : 1, meeting.start_time.to_i, meeting.district.order] }.each do |meeting|
+        .list-group-item.list-group-item-action.position-relative.px-0
+          = link_to meeting.committee&.name || meeting.title, meeting_path(meeting, district: meeting.district), class: 'stretched-link'
+          .small.text-secondary
+            = meeting.district.name
+            - if meeting.start_time
+              |  · #{l(meeting.start_time)} Uhr

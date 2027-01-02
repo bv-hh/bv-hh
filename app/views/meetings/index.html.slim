@@ -4,7 +4,7 @@
 .row.border-bottom.font-weight-bold
   .col-3.col-lg-2.py-2 Datum
   .col.col-lg-6.py-2 Titel
-  .col-10.col-lg.offset-3.offset-lg-0.py-2 Gremium
+  .col-9.col-lg.offset-3.offset-lg-0.py-2 Gremium
   .col-1
 
 
@@ -19,7 +19,7 @@
         - if meeting.end_time.present?
           ' -
           = l meeting.end_time
-    .col-7.col-lg-6
+    .col-7.col-lg-6.text-break
       = link_to meeting_path(meeting) do
         = meeting.title.html_safe
     .col-2.col-lg-1.order-lg-last.text-end
@@ -28,7 +28,7 @@
       - if meeting.committee
         = allris_link meeting.allris_url
     .w-100.d-block.d-lg-none
-    .col-9.col-lg.offset-3.offset-lg-0.pt-2.pt-lg-0
+    .col-9.col-lg.offset-3.offset-lg-0.text-break.pt-2.pt-lg-0
       - if meeting.committee
         = link_to meeting.committee.name, committee_path(meeting.committee), class: 'text-secondary'
 

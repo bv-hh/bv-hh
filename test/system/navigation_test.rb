@@ -110,8 +110,9 @@ class NavigationSystemTest < ApplicationSystemTestCase
 
   private
 
-  # The test server shares the process, and with it the memo of District.lookup.
+  # The test server shares the process, and with it the memos of District.
   def forget_districts
     District.instance_variable_set(:@districts, nil)
+    District.reset_shapes!
   end
 end
