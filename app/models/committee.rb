@@ -50,6 +50,13 @@ class Committee < ApplicationRecord
   # the district name appended), as opposed to its committees.
   scope :assembly, -> { where('committees.name ILIKE ?', 'Bezirksversammlung%') }
 
+  # Committees at work, with a public meeting lately or ahead. The inactive
+  # flag alone leaves renamed and dissolved ones in. Half a year spans the
+  # summer break.
+  scope :meeting_publicly, lambda {
+    active.where(id: Meeting.complete.open_to_public.where(date: 6.months.ago..).select(:committee_id))
+  }
+
   def update_average_duration!
     total_duration = 0
     meetings.with_duration.find_each do |meeting|

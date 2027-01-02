@@ -99,6 +99,11 @@ class District < ApplicationRecord
     Quarter.covering_quarters(latitude, longitude).any? { |quarter| quarter.district_number == number }
   end
 
+  # The public start page of the district's ALLRIS.
+  def allris_start_url
+    "#{allris_base_url}/bi/allris.net.asp"
+  end
+
   # This district's official Hamburg number, 1-7.
   def number
     NUMBERS[name]

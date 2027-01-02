@@ -15,6 +15,8 @@ module NavigationHelper
     'calendars#show' => true,
     'statistics#show' => true,
     'search#show' => true,
+    'pages#participation' => true,
+    'pages#district_politics' => true,
     'documents#index' => false,
     'meetings#index' => false,
     'committees#index' => false,
@@ -30,8 +32,8 @@ module NavigationHelper
       nav_item('Karte', map_path, active: controller_name == 'maps'),
       nav_item('Themen', topics_path, active: controller_name == 'topics'),
       nav_item('Termine', calendar_path, active: controller_name == 'calendars'),
-      nav_item('Mitmachen', participation_path(district: nil), active: action_name == 'participation'),
-      nav_item('So funktioniert’s', district_politics_path(district: nil), active: action_name == 'district_politics'),
+      nav_item('Mitmachen', participation_path, active: action_name == 'participation'),
+      nav_item('Bezirkspolitik erklärt', district_politics_path, active: action_name == 'district_politics'),
     ]
     safe_join(items)
   end

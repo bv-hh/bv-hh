@@ -109,8 +109,7 @@
   .alert.alert-warning.mb-0
     strong> Keine offizielle Seite der Stadt Hamburg.
     ' Kopie aus dem Ratsinformationssystem unter
-    - allris_url = "#{@district.allris_base_url}/bi/allris.net.asp"
-    => link_to allris_url, allris_url, target: '_blank', rel: 'noopener', class: 'alert-link'
+    => link_to @district.allris_start_url, @district.allris_start_url, target: '_blank', rel: 'noopener', class: 'alert-link'
     ' – nur dort sind verbindliche Informationen zu finden. Über das Symbol
     => allris_icon
     ' gelangen Sie zur jeweiligen Quelle.

@@ -19,11 +19,15 @@ section.upcoming.mb-5 aria-labelledby='upcoming-heading'
                 .fs-4.fw-bold= meeting.date.day
                 .small.opacity-75= l(meeting.date, format: '%b')
               div
-                = link_to meeting.committee&.name || meeting.title, meeting_url, class: 'fw-semibold'
+                - if meeting.cancelled?
+                  span.badge.text-bg-secondary.me-2 Entfällt
+                = link_to meeting.listed_name, meeting_url, class: 'fw-semibold'
                 .small.text-secondary
                   = [("#{l meeting.start_time} Uhr" if meeting.start_time.present?), meeting.room].compact_blank.join(' · ')
                 - if meeting.location.present?
                   .small.text-secondary= meeting.location
+                - if meeting.note.present?
+                  .small.fw-semibold= meeting.note
             .card-body
               - if entry.items.any?
                 p.small.fw-semibold.mb-1
@@ -35,18 +39,21 @@ section.upcoming.mb-5 aria-labelledby='upcoming-heading'
                       span.text-secondary<= "(#{item.document.number})" if item.document.number.present?
                 - if entry.items.size > shown_items
                   = link_to "und #{entry.items.size - shown_items} weitere", meeting_url, class: 'small'
-              - elsif !entry.agenda?
+              - elsif !entry.agenda? && !meeting.cancelled?
                 p.small.text-secondary.mb-0 Die Tagesordnung ist noch nicht veröffentlicht.
-              - else
+              - elsif entry.agenda?
                 p.small.mb-0
                   ' Der Ausschuss ist für das Gebiet zuständig;
                   = link_to "#{meeting.agenda_items.size} Tagesordnungspunkte", meeting_url
             .card-footer.bg-body-tertiary.small.text-secondary
-              - if entry.question_time
+              - if meeting.cancelled?
+                ' Diese Sitzung findet nicht statt.
+              - elsif entry.question_time
                 ' Öffentliche Fragestunde (TOP #{entry.question_time.number}): Ihre Frage direkt an den Ausschuss.
               - else
                 ' Öffentliche Sitzung: Zuhören kann jede und jeder, ohne Anmeldung.
-              = link_to (entry.question_time ? 'Wie?' : 'Mehr dazu'), participation_path(district: nil, anchor: 'oeffentliche-sitzungen')
+              - unless meeting.cancelled?
+                = link_to (entry.question_time ? 'Wie?' : 'Mehr dazu'), participation_path(district: meeting.district, anchor: 'oeffentliche-sitzungen')
   - else
     p.text-secondary
       = "In den nächsten zwei Wochen steht #{area_name ? "zu #{area_name} " : ''}nichts auf einer Tagesordnung."

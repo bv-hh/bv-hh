@@ -61,6 +61,122 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select 'nav input.search-input', count: 1
   end
 
+  test 'participation without a Bezirk leads to the sections of each Bezirk' do
+    get participation_path
+
+    assert_select 'h1', text: 'Mitmachen'
+    assert_select '#oeffentliche-sitzungen', count: 1
+    assert_select "a[href='/hamburg-nord/participation']", text: 'Hamburg-Nord'
+    %w[eingaben beiraete foerderung].each do |section|
+      assert_select "##{section}", count: 1
+      assert_select "a[href='/hamburg-nord/participation##{section}']", count: 1
+    end
+    assert_select "a[href='#andere-stellen']", count: 1
+    assert_select '#andere-stellen', count: 1
+    assert_select 'dt', text: 'Falschparker', count: 1
+    assert_select 'dd a', text: 'Melde-Michel', count: 1
+    assert_select "a[href^='mailto:']", count: 0
+  end
+
+  test 'participation in a Bezirk shows its own contacts only' do
+    get participation_path(district: districts(:hamburg_nord))
+
+    assert_select 'h1', text: 'Mitmachen in Hamburg-Nord'
+    assert_select 'title', text: /Hamburg-Nord/
+    assert_select '#oeffentliche-sitzungen', count: 1
+    assert_select "a[href='mailto:bezirksversammlung@hamburg-nord.hamburg.de']", count: 1
+    assert_select "a[href^='mailto:']", count: 1
+    assert_select 'a', text: 'hamburg.de – Sondermittel Hamburg-Nord'
+    assert_select 'a', text: 'hamburg.de – Fördermittel Harburg', count: 0
+  end
+
+  test 'participation links the Bebauungspläne in progress of each Bezirk, or of the current one' do
+    plans = ParticipationContacts.for(districts(:hamburg_nord)).plans.url
+
+    get participation_path
+    assert_select '#bebauungsplaene', count: 1
+    assert_select 'a[href=?]', plans, count: 1
+
+    get participation_path(district: districts(:hamburg_nord))
+    assert_select 'a[href=?]', plans, text: 'Bebauungspläne im Verfahren in Hamburg-Nord', count: 1
+  end
+
+  test 'participation lists the councils of a Bezirk, and a Drucksache for those without a website' do
+    eimsbuettel = District.create!(name: 'Eimsbüttel', allris_base_url: 'https://example.org')
+    District.instance_variable_set(:@districts, nil)
+
+    get participation_path(district: eimsbuettel)
+
+    assert_select 'strong', text: 'Quartiersbeirat Eidelstedt-Nord', count: 1
+    assert_select 'a[href=?]', search_path(district: eimsbuettel, q: '22-1111'), count: 1
+  ensure
+    District.instance_variable_set(:@districts, nil)
+  end
+
+  test 'participation in a Bezirk lists its next public meetings with their question time' do
+    meeting = meetings(:bv_oct)
+    meeting.update!(date: 3.days.from_now.to_date)
+    meeting.agenda_items.destroy_all
+    meeting.agenda_items.create!(number: 'Ö 2', title: 'Öffentliche Fragestunde')
+    closed = meeting.dup.tap { |copy| copy.update!(allris_id: nil, title: 'Nichtöffentliche Sitzung') }
+
+    get participation_path(district: districts(:hamburg_nord))
+
+    assert_select ".list-group a[href='#{meeting_path(meeting, district: districts(:hamburg_nord))}']", count: 1
+    assert_select '.list-group-item', text: /Öffentliche Fragestunde \(TOP Ö 2\)/
+    assert_select ".list-group a[href='#{meeting_path(closed, district: districts(:hamburg_nord))}']", count: 0
+  end
+
+  test 'participation in a Bezirk marks a cancelled meeting and shows when the public part begins' do
+    meeting = meetings(:bv_oct)
+    meeting.update!(date: 3.days.from_now.to_date, note: 'Der öffentliche Teil beginnt um 19:30 Uhr')
+    get participation_path(district: districts(:hamburg_nord))
+
+    assert_select '.list-group-item', text: /Der öffentliche Teil beginnt um 19:30 Uhr/
+    assert_select '.list-group-item .badge', count: 0
+
+    meeting.update!(title: 'ENTFÄLLT! Sitzung der Bezirksversammlung')
+    get participation_path(district: districts(:hamburg_nord))
+
+    assert_select '.list-group-item .badge', text: 'Entfällt', count: 1
+    assert_select '.list-group-item', text: /findet nicht statt/
+    assert_select '.list-group-item', text: /Zuhören ist möglich|Fragestunde/, count: 0
+  end
+
+  test 'district politics in a Bezirk lists the committees that meet, and points to the general page' do
+    meetings(:rega_ewi_oct).update!(date: 1.month.ago)
+    gone = districts(:hamburg_nord).committees.create!(name: 'Ausschuss von früher')
+
+    get district_politics_path(district: districts(:hamburg_nord))
+
+    assert_select 'h1', text: 'Bezirkspolitik erklärt'
+    assert_select 'main li a, .container li a', text: 'Regionalausschuss Eppendorf-Winterhude', count: 1
+    assert_select 'a', text: gone.name, count: 0
+    assert_select "link[rel=canonical][href='#{district_politics_url(district: nil)}']", count: 1
+    assert_select 'a[href=?]', districts(:hamburg_nord).allris_start_url
+  end
+
+  test 'district politics without a Bezirk lists the ALLRIS of each and has no canonical link' do
+    get district_politics_path
+
+    assert_select 'link[rel=canonical]', count: 0
+    assert_select 'td a[href=?]', districts(:hamburg_nord).allris_start_url
+  end
+
+  test 'the pages for residents are a 404 in an unknown Bezirk' do
+    %w[/gibtsnicht/participation /gibtsnicht/district-politics].each do |path|
+      get path
+
+      assert_response :not_found
+    end
+  end
+
+  test 'the other pages still drop the Bezirk' do
+    get about_path(district: 'hamburg-nord')
+
+    assert_redirected_to about_path
+  end
+
   %i[imprint privacy about transparency mcp district_politics participation].each do |action|
     test "GET #{action}" do
       get send(:"#{action}_path")

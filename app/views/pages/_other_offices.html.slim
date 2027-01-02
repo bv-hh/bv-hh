@@ -1,0 +1,27 @@
+/ What the Bezirke are often asked for although others are in charge. Each row:
+/ the matter, who to turn to (a link) and a hint.
+- police = 'https://www.hamburg.de/service/info/11262156/n0/'
+- rows = [['Müll und Verschmutzung auf der Straße',
+    ['Stadtreinigung', 'https://www.stadtreinigung.hamburg/kontakt/'], 'Hotline „Saubere Stadt“: 040 2576-1111, auch per App'],
+  ['Schäden an Straßen, Laternen, Ampeln, Bänken oder Spielplätzen',
+    ['Melde-Michel', 'https://www.hamburg.de/verkehr/melde-michel'], 'Die Meldung geht automatisch an die zuständige Stelle.'],
+  ['Tempolimits, Verkehrszeichen und neue Ampeln',
+    ['Straßenverkehrsbehörde beim Polizeikommissariat', police], 'Entscheiden kann der Bezirk hier nicht, die Bezirksversammlung kann aber eine Empfehlung aussprechen. Eine Eingabe kann sich deshalb trotzdem lohnen.'],
+  ['Falschparker',
+    ['Bußgeldstelle', 'https://www.hamburg.de/service/info/111153929/'], 'Online-Anzeige mit Foto, Name und Anschrift'],
+  ['E-Scooter im Weg',
+    ['Scooter-Melder', 'https://scooter-melder.de/'], 'Oder per E-Mail an E-Scooter-Beschwerden@bvm.hamburg.de'],
+  ['Busse, Bahnen und Fahrpläne',
+    ['hvv', 'https://www.hvv.de/de/kontakt'], 'Infoline: 040 19449'],
+  ['Lärm in der Nacht',
+    ['Polizeikommissariat vor Ort', police], 'Telefon 040 428 650, die 110 nur im Notfall. Für Lärm aus Betrieben ist das Bezirksamt zuständig.'],
+  ['Ratten auf öffentlichem Grund',
+    ['Institut für Hygiene und Umwelt', 'https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/hu/hygiene-infektionsmedizin/ratten-melden-179874'], 'Telefon 040 42845-7972'],
+  ['Alle anderen Anliegen an die Stadt Hamburg',
+    ['Eingabenausschuss der Bürgerschaft', 'https://www.hamburgische-buergerschaft.de/beteiligung/eingaben'], 'Für Beschwerden über Hamburger Behörden und für Verbesserungsvorschläge, auch online']]
+dl.row
+  - rows.each do |matter, (office, url), hint|
+    dt.col-md-5= matter
+    dd.col-md-7.mb-3
+      = link_to office, url
+      .small.text-secondary= hint

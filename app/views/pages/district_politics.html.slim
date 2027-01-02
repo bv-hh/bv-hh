@@ -1,4 +1,9 @@
-= page_header 'So funktioniert Bezirkspolitik'
+/ The same text in every Bezirk, so search engines are sent to the general page.
+- if @district
+  - content_for :head do
+    = tag.link rel: 'canonical', href: district_politics_url(district: nil)
+
+= page_header 'Bezirkspolitik erklärt', crumbs: ['Bezirkspolitik erklärt']
 
 p
   | Was sind die Aufgaben der Bezirke, wie arbeitet die Bezirkspolitik und zu welchem Bezirk gehöre ich eigentlich?
@@ -16,9 +21,9 @@ h2.h3 Wofür sind die Bezirke zuständig?
 p
   ' Hamburg besteht aus sieben
   => link_to 'Bezirken', 'https://www.hamburg.de/leben-in-hamburg/bezirke-hamburg'
-  ' (z. B. Hamburg-Mitte, Altona), die in Stadt- und Ortsteile unterteilt sind. Jeder Bezirk hat ein Bezirksamt,
-    das sich um die Aufgaben im Bezirk kümmert, darunter der Bau von Gebäuden und Wegen, die Pflege von Grünflächen,
-    um Wirtschaft, Sport, Stadteilkultur, Gesundheit und soziale Unterstützung. Um bezirksübergreifende Themen
+  ' (z. B. Hamburg-Mitte, Altona), die in Stadtteile unterteilt sind. Jeder Bezirk hat ein Bezirksamt,
+    das sich um die Aufgaben im Bezirk kümmert: den Bau von Gebäuden und Wegen, die Pflege von Grünflächen,
+    Wirtschaft, Sport, Stadtteilkultur, Gesundheit und soziale Unterstützung. Um bezirksübergreifende Themen
     kümmern sich der
   => link_to 'Senat', 'https://www.hamburg.de/politik-und-verwaltung/senat'
   ' (Landesregierung der Stadt Hamburg) und seine nachgeordneten Fachbehörden (z.B. Schulbehörde).
@@ -38,46 +43,62 @@ h2.h3 So arbeitet die Bezirkspolitik
 h3.h5 Bezirksversammlung
 
 p
-  | Die Bezirksversammlungen kontrollieren die Arbeit der Bezirksämter und können teilweise auch mitentscheiden,
-    wofür Geld ausgegeben wird. Zusätzlich wählt die Bezirksversammlung die Bezirksamtsleiterinnen und -leiter,
-    die der Senat anschließend ernennt. Darüber hinaus kontrollieren sie die Bezirksämter bei ihrer Arbeit, d.h.
-    sie lassen sich über Pläne und Fortschritte informieren und können dazu Beschlüsse treffen. Die
-    Bezirksversammlungen sprechen auch Empfehlungen an Fachbehörden aus, wenn eine Angelegenheit den Bezirk
-    betrifft, aber eine Fachbehörde zuständig ist (z.B. zu einem Fahrradweg an einer Hauptstraße).
+  | Die Bezirksversammlung entscheidet über örtliche Angelegenheiten, für die das Bezirksamt zuständig ist, und
+    kontrolliert seine Arbeit. Ihre Beschlüsse binden das Bezirksamt. Außerdem verteilt sie Sondermittel an Projekte im
+    Bezirk. Ist eine Fachbehörde zuständig, etwa für einen Radweg an einer Hauptstraße, kann die Bezirksversammlung
+    nur eine Empfehlung aussprechen.
+
+p
+  | Sie wählt auch die Leitung des Bezirksamts, die der Senat dann ernennt. Gibt es neun Monate nach dem Ende der
+    Amtszeit noch keine Einigung, kann der Senat die Stelle seit 2026 auch ohne Wahl besetzen.
+
+h3.h5 Grenzen
+
+p
+  | Die Bezirksversammlung ist an Gesetze, den Haushalt und Vorgaben des Senats gebunden. Verstößt ein Beschluss
+    dagegen, muss die Bezirksamtsleitung ihn beanstanden, und am Ende entscheidet der Senat. Der Senat kann eine
+    Angelegenheit auch selbst an sich ziehen; das heißt Evokation.
 
 h3.h5 Ausschüsse
 
 p
-  | Die meisten Beschlüsse der Bezirksversammlung werden in Ausschüssen vorbereitet, die mit Mitgliedern der
-    Bezirksversammlung besetzt sind. Ausschüsse sind jeweils für einen bestimmten Themenbereich zuständig und
-    können Informationen oder Unterlagen vom Bezirksamt einfordern (Akteneinsicht) und ihre Mitglieder können
-    Anfragen an ihre Bezirksamtsleitung sowie an die für das jeweilige Thema zuständige Fachbehörde stellen.
-
-h3.h5 Fachausschüsse
-
-p
-  | Die Ausschüsse sind je nach Bezirk individuell zugeschnitten, hier das Beispiel Hamburg-Nord:
+  | Ausschüsse bereiten die meisten Beschlüsse vor. Ihnen gehören Mitglieder der Bezirksversammlung an und weitere
+    Einwohnerinnen und Einwohner, die von den Fraktionen benannt werden. Ausschüsse können Akten des Bezirksamts
+    einsehen. Mitglieder der Bezirksversammlung können dem Bezirksamt Anfragen stellen; für eine Anfrage an eine
+    Fachbehörde braucht es mindestens drei von ihnen.
 
 ul
-  li Hauptausschuss (themenübergreifend, Koordination der Ausschüsse)
-  li Ausschuss Bildung, Kultur und Sport
-  li Ausschuss für Klimaschutz, Umwelt und Mobilität
-  li Ausschuss für Wirtschaft, Arbeit und Digitalisierung
-  li Ausschuss für Seniorinnen und Senioren, Integration, Inklusion, Gesundheit und Katastrophenschutz
-  li Haushaltsausschuss
-  li Jugendhilfeausschuss
-  li Stadtentwicklungsausschuss
-  li Vergabeausschuss
+  li
+    strong> Hauptausschuss:
+    ' koordiniert die Arbeit und kann anstelle der Bezirksversammlung entscheiden, wenn es eilt oder sie ihn dazu
+      ermächtigt.
+  li
+    strong> Fachausschüsse:
+    ' beraten ein Thema, zum Beispiel Verkehr, Kultur oder Stadtplanung, und geben eine Beschlussempfehlung ab.
+  li
+    strong> Regionalausschüsse:
+    ' kümmern sich um mehrere Stadtteile. Die Bezirksversammlung kann ihnen Angelegenheiten zur endgültigen
+      Entscheidung überlassen.
+  li
+    strong> Unterausschüsse für Bauangelegenheiten:
+    ' beraten über einzelne Bauvorhaben, immer nichtöffentlich.
 
 p
-  | Darüber hinaus gibt es oft Regionalausschüsse für mehrere Stadtteile und zusätzlich Unterausschüsse für
-    Bauangelegenheiten. Die Zuschnitte der Ausschüsse mit ihren Themen unterscheidet sich zwischen den sieben
-    Hamburger Bezirken, da jede Bezirksversammlung selbst über die Aufteilung entscheiden kann.
+  | Wie viele Ausschüsse es gibt und welche Themen sie behandeln, entscheidet jede Bezirksversammlung selbst.
+
+- if @committees.present?
+  h3.h5 Ausschüsse in #{@district.name}
+
+  p Diese Ausschüsse tagen zurzeit öffentlich:
+
+  ul
+    - @committees.each do |committee|
+      li= link_to committee.name, committee_path(committee)
 
 p
-  | Bis auf den Hauptausschuss sind die Ausschüsse selbst in der Regel nicht beschlussfähig sondern sprechen
-    nur sogenannte Beschlussempfehlungen aus. Diese werden dann von der Bezirksversammlung oder dem Hauptausschuss
-    bestätigt.
+  ' Sie möchten zuhören oder Fragen stellen? Unter
+  => link_to 'Mitmachen', participation_path(anchor: 'oeffentliche-sitzungen')
+  ' steht, wie das geht.
 
 h2.h3 Von der Vorlage zum Beschluss
 
@@ -88,7 +109,7 @@ p
     zugänglich. Auf BV-HH wird darauf verlinkt. Folgende Arten von Vorlagen werden genutzt:
 
 ul
-  li Anträge einer oder mehrere Parteien
+  li Anträge einer oder mehrerer Fraktionen
   li Beschlussvorlagen, z.B. vom Bezirksamt
   li Beschlussempfehlungen der Ausschüsse für Hauptausschuss oder Bezirksversammlung
   li Mitteilungsvorlagen des Vorsitzes, z.B. Bürgereingaben
@@ -108,16 +129,19 @@ p
     der allergrößte Teil der Drucksachen ist aber öffentlich zugänglich.
     BV-HH fasst diese Infos für alle Bezirke zusammen und verlinkt direkt in die Ratsinformationssysteme.
 
-.table-responsive
-  table.table
-    thead
-      th Bezirk
-      th Ratsinformationssystem
+- if @district
+  p
+    ' Das Ratsinformationssystem von #{@district.name}:
+    = link_to @district.allris_start_url, @district.allris_start_url, target: '_blank', rel: 'noopener'
+- else
+  .table-responsive
+    table.table
+      thead
+        th Bezirk
+        th Ratsinformationssystem
 
-    tbody
-      - District.all.by_order.each do |district|
-        tr
-          td= district.name
-          - allris_url = "#{district.allris_base_url}/bi/allris.net.asp"
-          td= link_to allris_url, allris_url, target: '_blank'
-
+      tbody
+        - District.all.by_order.each do |district|
+          tr
+            td= district.name
+            td= link_to district.allris_start_url, district.allris_start_url, target: '_blank', rel: 'noopener'
