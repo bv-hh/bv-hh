@@ -44,6 +44,12 @@ p
 p
   | In der Regel bestätigt die Geschäftsstelle den Eingang. Ihre Eingabe wird nach Möglichkeit einem zuständigen
     Fachausschuss zugewiesen, der darüber berät. Dabei können Sie meist zuhören, und Sie erfahren das Ergebnis.
+p
+  strong> Erst prüfen, wer zuständig ist:
+  ' Für manche Anliegen ist der Bezirk nicht zuständig, dann kann auch ein Ausschuss wenig tun. Müll auf der Straße
+    oder eine kaputte Laterne melden Sie schneller direkt bei den
+  = link_to 'zuständigen Stellen', '#andere-stellen'
+  | .
 
 - if @district
   - petitions = @contacts.petitions
@@ -109,7 +115,7 @@ p
   = link_to 'eigenen Liste', 'https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-stadtentwicklung-und-wohnen/themen/stadtentwicklung/bauleitplanung/bebauungsplaene-bsw-185890'
   '.
 
-h3.h5 Themen, um die sich andere Stellen kümmern
+h3.h5#andere-stellen Themen, um die sich andere Stellen kümmern
 
 p
   ' Für Müll und Verschmutzung im öffentlichen Raum hat die Stadtreinigung die Hotline "Saubere Stadt" mit der

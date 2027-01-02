@@ -71,6 +71,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       assert_select "##{section}", count: 1
       assert_select "a[href='/hamburg-nord/participation##{section}']", count: 1
     end
+    assert_select "a[href='#andere-stellen']", count: 1
+    assert_select '#andere-stellen', count: 1
     assert_select "a[href^='mailto:']", count: 0
   end
 
