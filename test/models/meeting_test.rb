@@ -93,6 +93,20 @@ class MeetingTest < ActiveSupport::TestCase
     assert_not_includes Meeting.open_to_public, regional
   end
 
+  test 'a meeting is cancelled when its title says so, and is then listed by its title' do
+    meeting = meetings(:bv_oct)
+
+    assert_not_predicate meeting, :cancelled?
+    assert_equal meeting.committee.name, meeting.listed_name
+
+    ['ENTFÄLLT! - Sitzung des Hauptausschusses', 'Sitzung des Planungsausschusses (abgesagt)'].each do |title|
+      meeting.title = title
+
+      assert_predicate meeting, :cancelled?
+      assert_equal title, meeting.listed_name
+    end
+  end
+
   test 'ends_at uses the recorded end time when present' do
     meeting = meetings(:rega_ewi_oct)
 

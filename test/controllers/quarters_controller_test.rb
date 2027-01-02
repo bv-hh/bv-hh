@@ -77,6 +77,22 @@ class QuartersControllerTest < ActionDispatch::IntegrationTest
     assert_select '.upcoming-meeting', text: /Öffentliche Sitzung: Zuhören kann jede und jeder/
   end
 
+  test 'GET show marks a cancelled meeting and shows the note of a meeting' do
+    district = districts(:hamburg_nord)
+    committee = district.committees.create!(name: 'Haushaltsausschuss')
+    meeting = district.meetings.create!(committee:, title: 'Sitzung', date: 3.days.from_now)
+    meeting.agenda_items.create!(number: 'Ö 3', title: 'Sportfonds', document: documents(:document_7))
+
+    Meeting.where(date: Time.zone.today..).update_all(title: 'ENTFÄLLT! Sitzung', note: 'Der öffentliche Teil beginnt um 19 Uhr')
+
+    get quarter_path(district:, quarter: 'barmbek-nord')
+
+    assert_select '.upcoming-meeting .badge', text: 'Entfällt'
+    assert_select '.upcoming-meeting', text: /Der öffentliche Teil beginnt um 19 Uhr/
+    assert_select '.upcoming-meeting', text: /findet nicht statt/
+    assert_select '.upcoming-meeting', text: /Zuhören kann|noch nicht veröffentlicht/, count: 0
+  end
+
   test 'GET show links the places each Drucksache mentions in the Quarter' do
     get quarter_path(district: districts(:hamburg_nord), quarter: 'gross-borstel')
 

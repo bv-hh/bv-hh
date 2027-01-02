@@ -37,6 +37,10 @@ class Meeting < ApplicationRecord
 
   NON_PUBLIC_TITLES = ['%nichtöffentlich%', '%Unterausschuss%Bau%', '%Vergabe%'].freeze
 
+  # ALLRIS has no field for a cancelled meeting. Its title says so: "ENTFÄLLT! -
+  # Sitzung des ...", "Sitzung des ... (ABGESAGT)".
+  CANCELLED_TITLE = /entfällt|abgesagt/i
+
   belongs_to :district
   belongs_to :committee, optional: true
 
@@ -60,6 +64,16 @@ class Meeting < ApplicationRecord
                           .where.not('meetings.title ILIKE ANY (ARRAY[?])', NON_PUBLIC_TITLES)
   }
   scope :recent, -> { where(date: (7.days.ago..7.days.from_now)) }
+
+  def cancelled?
+    title.to_s.match?(CANCELLED_TITLE)
+  end
+
+  # How lists of coming meetings name this one. The title of a cancelled meeting
+  # may give the reason or what takes place instead.
+  def listed_name
+    cancelled? ? title : committee&.name || title
+  end
 
   # The public question time on the agenda, if it has one. Items are stored in
   # the order of the agenda.

@@ -125,6 +125,22 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".list-group a[href='#{meeting_path(closed, district: districts(:hamburg_nord))}']", count: 0
   end
 
+  test 'participation in a Bezirk marks a cancelled meeting and shows when the public part begins' do
+    meeting = meetings(:bv_oct)
+    meeting.update!(date: 3.days.from_now.to_date, note: 'Der öffentliche Teil beginnt um 19:30 Uhr')
+    get participation_path(district: districts(:hamburg_nord))
+
+    assert_select '.list-group-item', text: /Der öffentliche Teil beginnt um 19:30 Uhr/
+    assert_select '.list-group-item .badge', count: 0
+
+    meeting.update!(title: 'ENTFÄLLT! Sitzung der Bezirksversammlung')
+    get participation_path(district: districts(:hamburg_nord))
+
+    assert_select '.list-group-item .badge', text: 'Entfällt', count: 1
+    assert_select '.list-group-item', text: /findet nicht statt/
+    assert_select '.list-group-item', text: /Zuhören ist möglich|Fragestunde/, count: 0
+  end
+
   test 'district politics in a Bezirk lists the committees that meet, and points to the general page' do
     meetings(:rega_ewi_oct).update!(date: 1.month.ago)
     gone = districts(:hamburg_nord).committees.create!(name: 'Ausschuss von früher')

@@ -7,9 +7,15 @@
         = link_to "#{l(meeting.date, format: '%a %d.%m.')}#{", #{l(meeting.start_time)} Uhr" if meeting.start_time}",
             meeting_path(meeting), class: 'stretched-link fw-bold text-nowrap col-sm-4 col-lg-3'
         div
-          = meeting.committee&.name || meeting.title
+          - if meeting.cancelled?
+            span.badge.text-bg-secondary.me-2 Entfällt
+          = meeting.listed_name
+          - if meeting.note.present?
+            small.d-block.fw-semibold= meeting.note
           small.d-block.text-secondary
-            - if meeting.question_time
+            - if meeting.cancelled?
+              | Diese Sitzung findet nicht statt.
+            - elsif meeting.question_time
               | Öffentliche Fragestunde (TOP #{meeting.question_time.number})
             - elsif meeting.agenda_items.empty?
               | Die Tagesordnung ist noch nicht veröffentlicht.
