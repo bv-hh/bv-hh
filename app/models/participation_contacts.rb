@@ -6,7 +6,7 @@
 class ParticipationContacts
   CONFIG = Rails.root.join('config/participation.yml')
 
-  Entry = Struct.new(:name, :text, :label, :url, :email, :address, :contact, :note, :document, :source, :checked,
+  Entry = Struct.new(:name, :text, :label, :url, :email, :address, :contact, :note, :document, :quarters, :source, :checked,
                      keyword_init: true)
 
   attr_reader :petitions, :plans, :councils, :quarter_councils, :funding
@@ -23,6 +23,11 @@ class ParticipationContacts
     @councils = entries(sections['councils'])
     @quarter_councils = entries(sections['quarter_councils'])
     @funding = entries(sections['funding'])
+  end
+
+  # The councils of one Stadtteil, for its page.
+  def councils_in(quarter)
+    quarter_councils.select { |council| council.quarters&.include?(quarter.name) }
   end
 
   private

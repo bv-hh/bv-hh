@@ -82,14 +82,19 @@ class QuartersController < ApplicationController
     # Same order as the feed.
     @documents = page_documents.for_list
     @places = places_by_document
-    # Follows the topic filter, like the list and the map. Cached like the topic
-    # counts: the subquery takes a few hundred milliseconds on a busy Stadtteil.
-    @location_count = Rails.cache.fetch(['quarter_location_count', @quarter.name, @topic&.key], expires_in: 1.hour) do
-      quarter_locations.where(document_id: @query.matching.select(:id)).distinct.count(:location_id)
-    end
+    @location_count = location_count
     @upcoming = UpcomingQuery.new(@query)
+    @councils = ParticipationContacts.for(@quarter.district).councils_in(@quarter)
     @topic_counts = cached_topic_counts(:quarter, @quarter.name) { FeedQuery.new(quarters: [@quarter.name]).relation(limit: nil) }
     @neighbours = @quarter.neighbours.select(&:district).sort_by(&:name)
+  end
+
+  # Follows the topic filter, like the list and the map. Cached like the topic
+  # counts: the subquery takes a few hundred milliseconds on a busy Stadtteil.
+  def location_count
+    Rails.cache.fetch(['quarter_location_count', @quarter.name, @topic&.key], expires_in: 1.hour) do
+      quarter_locations.where(document_id: @query.matching.select(:id)).distinct.count(:location_id)
+    end
   end
 
   # The links between Drucksachen and the places in this Quarter they mention.
