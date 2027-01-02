@@ -1,17 +1,17 @@
-/ Ways to take part. The calendar follows the current district, if any; the
-/ pages and the feed builder exist only once for all districts.
+/ Ways to take part. The links follow the current district, if any; only the
+/ feed builder exists once for all districts.
 section.mb-5
   h2= heading
   p.text-secondary
     ' Politik endet nicht am Wahltag. Mehr dazu unter
-    => link_to 'So funktioniert’s', district_politics_path(district: nil)
+    => link_to 'Bezirkspolitik erklärt', district_politics_path
     ' und
-    = link_to 'Mitmachen', participation_path(district: nil)
+    = link_to 'Mitmachen', participation_path
     | .
   .row.row-cols-1.row-cols-md-3.g-3
     - [[calendar_path, 'calendar-alt', 'Sitzung besuchen',
         'Ausschüsse tagen meist öffentlich, oft mit Fragestunde für Bürgerinnen und Bürger.'],
-       [participation_path(district: nil), 'pen', 'Eingabe schreiben',
+       [participation_path(anchor: 'eingaben'), 'pen', 'Eingabe schreiben',
         'Anliegen direkt an die Bezirksversammlung richten – sie muss sich damit befassen.'],
        [feed_path(district: nil), 'rss', 'Feed für Ihre Straße',
         'Neue Drucksachen zu Ihren Straßen und Stadtteilen automatisch per RSS.']].each do |path, symbol, title, text|

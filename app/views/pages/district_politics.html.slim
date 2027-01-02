@@ -1,4 +1,9 @@
-= page_header 'So funktioniert Bezirkspolitik'
+/ The same text in every Bezirk, so search engines are sent to the general page.
+- if @district
+  - content_for :head do
+    = tag.link rel: 'canonical', href: district_politics_url(district: nil)
+
+= page_header 'Bezirkspolitik erklärt', crumbs: ['Bezirkspolitik erklärt']
 
 p
   | Was sind die Aufgaben der Bezirke, wie arbeitet die Bezirkspolitik und zu welchem Bezirk gehöre ich eigentlich?
@@ -53,25 +58,37 @@ p
     können Informationen oder Unterlagen vom Bezirksamt einfordern (Akteneinsicht) und ihre Mitglieder können
     Anfragen an ihre Bezirksamtsleitung sowie an die für das jeweilige Thema zuständige Fachbehörde stellen.
 
-h3.h5 Fachausschüsse
+- if @committees.present?
+  h3.h5 Ausschüsse in #{@district.name}
+
+  p
+    | Die Ausschüsse sind je nach Bezirk individuell zugeschnitten. Diese Ausschüsse tagen zurzeit
+      öffentlich:
+
+  ul
+    - @committees.each do |committee|
+      li= link_to committee.name, committee_path(committee)
+
+- else
+  h3.h5 Fachausschüsse
+
+  p
+    | Die Ausschüsse sind je nach Bezirk individuell zugeschnitten, hier das Beispiel Hamburg-Nord:
+
+  ul
+    li Hauptausschuss (themenübergreifend, Koordination der Ausschüsse)
+    li Ausschuss Bildung, Kultur und Sport
+    li Ausschuss für Klimaschutz, Umwelt und Mobilität
+    li Ausschuss für Wirtschaft, Arbeit und Digitalisierung
+    li Ausschuss für Seniorinnen und Senioren, Integration, Inklusion, Gesundheit und Katastrophenschutz
+    li Haushaltsausschuss
+    li Jugendhilfeausschuss
+    li Stadtentwicklungsausschuss
+    li Vergabeausschuss
 
 p
-  | Die Ausschüsse sind je nach Bezirk individuell zugeschnitten, hier das Beispiel Hamburg-Nord:
-
-ul
-  li Hauptausschuss (themenübergreifend, Koordination der Ausschüsse)
-  li Ausschuss Bildung, Kultur und Sport
-  li Ausschuss für Klimaschutz, Umwelt und Mobilität
-  li Ausschuss für Wirtschaft, Arbeit und Digitalisierung
-  li Ausschuss für Seniorinnen und Senioren, Integration, Inklusion, Gesundheit und Katastrophenschutz
-  li Haushaltsausschuss
-  li Jugendhilfeausschuss
-  li Stadtentwicklungsausschuss
-  li Vergabeausschuss
-
-p
-  | Darüber hinaus gibt es oft Regionalausschüsse für mehrere Stadtteile und zusätzlich Unterausschüsse für
-    Bauangelegenheiten. Die Zuschnitte der Ausschüsse mit ihren Themen unterscheidet sich zwischen den sieben
+  ' Darüber hinaus gibt es oft #{'Regionalausschüsse für mehrere Stadtteile und zusätzlich ' if @committees.blank?}Unterausschüsse
+    für Bauangelegenheiten. Die Zuschnitte der Ausschüsse mit ihren Themen unterscheidet sich zwischen den sieben
     Hamburger Bezirken, da jede Bezirksversammlung selbst über die Aufteilung entscheiden kann.
 
 p
@@ -108,16 +125,19 @@ p
     der allergrößte Teil der Drucksachen ist aber öffentlich zugänglich.
     BV-HH fasst diese Infos für alle Bezirke zusammen und verlinkt direkt in die Ratsinformationssysteme.
 
-.table-responsive
-  table.table
-    thead
-      th Bezirk
-      th Ratsinformationssystem
+- if @district
+  p
+    ' Das Ratsinformationssystem von #{@district.name}:
+    = link_to @district.allris_start_url, @district.allris_start_url, target: '_blank', rel: 'noopener'
+- else
+  .table-responsive
+    table.table
+      thead
+        th Bezirk
+        th Ratsinformationssystem
 
-    tbody
-      - District.all.by_order.each do |district|
-        tr
-          td= district.name
-          - allris_url = "#{district.allris_base_url}/bi/allris.net.asp"
-          td= link_to allris_url, allris_url, target: '_blank'
-
+      tbody
+        - District.all.by_order.each do |district|
+          tr
+            td= district.name
+            td= link_to district.allris_start_url, district.allris_start_url, target: '_blank', rel: 'noopener'

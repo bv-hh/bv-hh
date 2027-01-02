@@ -39,7 +39,7 @@ class UpcomingQuery
         # Items are stored in the order of the agenda, and numbers like "Ö 10"
         # don't sort.
         Entry.new(meeting:, items: items.fetch(meeting.id, []).sort_by(&:id), area: area_ids.include?(meeting.id),
-                  question_time: meeting.agenda_items.sort_by(&:id).find(&:question_time?))
+                  question_time: meeting.question_time)
       end
     end
   end

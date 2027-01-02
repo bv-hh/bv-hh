@@ -1,0 +1,4 @@
+/ The participation page of each Bezirk, at the section named by anchor.
+nav.d-flex.flex-wrap.gap-2.mb-4 aria-label='Bezirke'
+  - District.by_order.each do |district|
+    = filter_chip(district.name, participation_path(district:, anchor:), selected: false)

@@ -61,6 +61,79 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select 'nav input.search-input', count: 1
   end
 
+  test 'participation without a Bezirk leads to the sections of each Bezirk' do
+    get participation_path
+
+    assert_select 'h1', text: 'Mitmachen'
+    assert_select '#oeffentliche-sitzungen', count: 1
+    assert_select "a[href='/hamburg-nord/participation']", text: 'Hamburg-Nord'
+    %w[eingaben beiraete foerderung].each do |section|
+      assert_select "##{section}", count: 1
+      assert_select "a[href='/hamburg-nord/participation##{section}']", count: 1
+    end
+    assert_select "a[href^='mailto:']", count: 0
+  end
+
+  test 'participation in a Bezirk shows its own contacts only' do
+    get participation_path(district: districts(:hamburg_nord))
+
+    assert_select 'h1', text: 'Mitmachen in Hamburg-Nord'
+    assert_select 'title', text: /Hamburg-Nord/
+    assert_select '#oeffentliche-sitzungen', count: 1
+    assert_select "a[href='mailto:bezirksversammlung@hamburg-nord.hamburg.de']", count: 1
+    assert_select "a[href^='mailto:']", count: 1
+    assert_select 'a', text: 'hamburg.de – Sondermittel Hamburg-Nord'
+    assert_select 'a', text: 'hamburg.de – Fördermittel Harburg', count: 0
+  end
+
+  test 'participation in a Bezirk lists its next public meetings with their question time' do
+    meeting = meetings(:bv_oct)
+    meeting.update!(date: 3.days.from_now.to_date)
+    meeting.agenda_items.destroy_all
+    meeting.agenda_items.create!(number: 'Ö 2', title: 'Öffentliche Fragestunde')
+    closed = meeting.dup.tap { |copy| copy.update!(allris_id: nil, title: 'Nichtöffentliche Sitzung') }
+
+    get participation_path(district: districts(:hamburg_nord))
+
+    assert_select ".list-group a[href='#{meeting_path(meeting, district: districts(:hamburg_nord))}']", count: 1
+    assert_select '.list-group-item', text: /Öffentliche Fragestunde \(TOP Ö 2\)/
+    assert_select ".list-group a[href='#{meeting_path(closed, district: districts(:hamburg_nord))}']", count: 0
+  end
+
+  test 'district politics in a Bezirk lists the committees that meet, and points to the general page' do
+    meetings(:rega_ewi_oct).update!(date: 1.month.ago)
+    gone = districts(:hamburg_nord).committees.create!(name: 'Ausschuss von früher')
+
+    get district_politics_path(district: districts(:hamburg_nord))
+
+    assert_select 'h1', text: 'Bezirkspolitik erklärt'
+    assert_select 'main li a, .container li a', text: 'Regionalausschuss Eppendorf-Winterhude', count: 1
+    assert_select 'a', text: gone.name, count: 0
+    assert_select "link[rel=canonical][href='#{district_politics_url(district: nil)}']", count: 1
+    assert_select 'a[href=?]', districts(:hamburg_nord).allris_start_url
+  end
+
+  test 'district politics without a Bezirk lists the ALLRIS of each and has no canonical link' do
+    get district_politics_path
+
+    assert_select 'link[rel=canonical]', count: 0
+    assert_select 'td a[href=?]', districts(:hamburg_nord).allris_start_url
+  end
+
+  test 'the pages for residents are a 404 in an unknown Bezirk' do
+    %w[/gibtsnicht/participation /gibtsnicht/district-politics].each do |path|
+      get path
+
+      assert_response :not_found
+    end
+  end
+
+  test 'the other pages still drop the Bezirk' do
+    get about_path(district: 'hamburg-nord')
+
+    assert_redirected_to about_path
+  end
+
   %i[imprint privacy about transparency mcp district_politics participation].each do |action|
     test "GET #{action}" do
       get send(:"#{action}_path")

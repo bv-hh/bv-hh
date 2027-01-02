@@ -4,7 +4,14 @@ class PagesController < ApplicationController
   # Topics shown as bars on the home page; the rest follow as plain links.
   TOP_TOPICS = 8
 
-  before_action :without_district
+  # Pages that also exist within a Bezirk, where they show what applies there.
+  DISTRICT_PAGES = %i[district_politics participation].freeze
+
+  # Public meetings listed on the participation page of a Bezirk.
+  NEXT_MEETINGS = 6
+
+  before_action :without_district, except: DISTRICT_PAGES
+  before_action :known_district, only: DISTRICT_PAGES
 
   def home
     @hero_search = true
@@ -27,11 +34,25 @@ class PagesController < ApplicationController
 
   def mcp; end
 
-  def district_politics; end
+  def district_politics
+    @title = "Bezirkspolitik erklärt: So arbeiten #{@district ? "Bezirksversammlung und Ausschüsse in #{@district.name}" : 'Hamburgs Bezirke'}"
+    @committees = @district.committees.meeting_publicly.where.not(id: Committee.assembly).by_order.order(:name) if @district
+  end
 
-  def participation; end
+  def participation
+    @title = "Mitmachen: Bezirkspolitik in #{@district&.name || 'Hamburg'} mitgestalten"
+    return if @district.nil?
+
+    @contacts = ParticipationContacts.for(@district)
+    @next_meetings = @district.meetings.complete.open_to_public.in_future.includes(:committee, :agenda_items)
+                              .order(:date, :start_time).limit(NEXT_MEETINGS)
+  end
 
   private
+
+  def known_district
+    require_district if params[:district].present?
+  end
 
   # The next plenary session of each district, soonest first.
   def next_assemblies

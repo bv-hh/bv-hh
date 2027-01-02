@@ -46,7 +46,7 @@ section.upcoming.mb-5 aria-labelledby='upcoming-heading'
                 ' Öffentliche Fragestunde (TOP #{entry.question_time.number}): Ihre Frage direkt an den Ausschuss.
               - else
                 ' Öffentliche Sitzung: Zuhören kann jede und jeder, ohne Anmeldung.
-              = link_to (entry.question_time ? 'Wie?' : 'Mehr dazu'), participation_path(district: nil, anchor: 'oeffentliche-sitzungen')
+              = link_to (entry.question_time ? 'Wie?' : 'Mehr dazu'), participation_path(district: meeting.district, anchor: 'oeffentliche-sitzungen')
   - else
     p.text-secondary
       = "In den nächsten zwei Wochen steht #{area_name ? "zu #{area_name} " : ''}nichts auf einer Tagesordnung."

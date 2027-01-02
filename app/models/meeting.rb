@@ -61,6 +61,12 @@ class Meeting < ApplicationRecord
   }
   scope :recent, -> { where(date: (7.days.ago..7.days.from_now)) }
 
+  # The public question time on the agenda, if it has one. Items are stored in
+  # the order of the agenda.
+  def question_time
+    agenda_items.sort_by(&:id).find(&:question_time?)
+  end
+
   def retrieve_from_allris!(source = Net::HTTP.get(URI(allris_url)))
     return nil if source.include?(OBJECT_MOVED) || source.include?(AUTH_REDIRECT)
 

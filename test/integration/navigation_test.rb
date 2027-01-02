@@ -27,6 +27,9 @@ class NavigationTest < ActionDispatch::IntegrationTest
 
     assert_select "#navbar-menu a[href='#{map_path(district: @nord)}']"
     assert_select "#navbar-menu a[href='#{topics_path(district: @nord)}']"
+    assert_select "#navbar-menu a[href='/hamburg-nord/participation']", text: 'Mitmachen'
+    assert_select "#navbar-menu a[href='/hamburg-nord/district-politics']", text: 'Bezirkspolitik erklärt'
+    assert_select "footer a[href='/hamburg-nord/participation']"
     assert_select ".district-nav a[href='#{documents_path(district: @nord)}']"
     assert_select '.district-nav a.active[aria-current=page]', text: 'Gremien', count: 1
   end
@@ -42,6 +45,16 @@ class NavigationTest < ActionDispatch::IntegrationTest
 
     assert_menu committees_path(district: @other), @other.name
     assert_menu root_path, 'Alle Bezirke'
+  end
+
+  test 'the district menu keeps the pages for residents' do
+    %w[participation district-politics].each do |page|
+      get "/hamburg-nord/#{page}"
+
+      assert_select '#navbar-menu a.active[aria-current=page]', count: 1
+      assert_menu "/altona/#{page}", @other.name
+      assert_menu "/#{page}", 'Alle Bezirke'
+    end
   end
 
   test 'the district menu leads from a single record to the other district' do

@@ -16,7 +16,8 @@ class PhoneLayoutTest < ApplicationSystemTestCase
       root_with_district_path(district: @nord), calendar_path(district: @nord), documents_path(district: @nord),
       meetings_path(district: @nord, page: 1), committees_path(district: @nord), parties_path(district: @nord),
       document_path(documents(:document_7), district: @nord), meeting_path(@meeting, district: @nord),
-      search_path(district: @nord, q: 'Heilwigstraße')
+      search_path(district: @nord, q: 'Heilwigstraße'), participation_path(district: @nord),
+      district_politics_path(district: @nord)
     ]
 
     pages.each do |path|
